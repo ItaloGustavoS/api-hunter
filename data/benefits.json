@@ -3,7 +3,7 @@
     "brand": "HUNTER",
     "title": "Central de Benefícios Gratuitos",
     "country": "Brasil",
-    "patrolNumber": 1,
+    "patrolNumber": 2,
     "patrolAt": "2026-12-27",
     "nextPatrol": "3x ao dia (09h, 15h, 21h — horário de Brasília)",
     "rubric": "Nota pelo valor real após condições e riscos, não pelo marketing. S ≥ 85 · A 70–84 · B 55–69 · C < 55.",
@@ -1016,6 +1016,311 @@
       "newUserOnly": true,
       "billingRisk": "low",
       "discoveredVia": "Docs oficiais Cerebras",
+      "addedAt": "2026-12-27",
+      "lastCheckedAt": "2026-12-27"
+    },
+    {
+      "id": "ovhcloud-ai-endpoints",
+      "name": "OVHcloud AI Endpoints — acesso anônimo",
+      "provider": "OVHcloud",
+      "category": "ia",
+      "benefit": "API OpenAI-compatible gratuita e sem conta: 2 requisições/minuto por IP por modelo, sem limite de uso além de taxa e payload, em modelos abertos hospedados na Europa (gpt-oss, Qwen, Llama, Mistral, DeepSeek e outros).",
+      "value": "2 req/min por IP por modelo — sem conta nem chave",
+      "valueNote": "Chaves de API autenticadas exigem projeto Public Cloud com meio de pagamento; o nível anônimo não precisa de cadastro.",
+      "grade": "A",
+      "score": 78,
+      "gradeReason": "Sem cadastro, cartão ou chave e com 33 modelos disponíveis na API, inclusive gpt-oss-20b/120b e DeepSeek. Fica em A porque o limite anônimo é baixo (2 req/min por IP por modelo) e a documentação não declara disponibilidade por país.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Acesso anônimo: sem conta, cartão ou API key; base URL https://oai.endpoints.kepler.ai.cloud.ovh.net/v1.",
+        "Limite de 2 requisições/minuto por IP por modelo; excedente retorna HTTP 429.",
+        "Sem limite de uso além de taxa e payload (até 2 MB por requisição; 10 MB para modelos de visão).",
+        "Chaves de API autenticadas (400 req/min) exigem projeto Public Cloud com meio de pagamento.",
+        "Modelos disponíveis podem mudar; a documentação não lista países atendidos."
+      ],
+      "officialUrl": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-capabilities",
+      "evidence": [
+        { "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-capabilities", "note": "Doc oficial: limite anônimo de 2 req/min por IP por modelo, payload e uso de dados.", "checkedAt": "2026-12-27" },
+        { "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started.md", "note": "Guia oficial: chaves de API exigem projeto Public Cloud com meio de pagamento.", "checkedAt": "2026-12-27" },
+        { "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-virtual-models.md", "note": "Doc oficial: base URL e exemplos de chamada anônima.", "checkedAt": "2026-12-27" }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão no acesso anônimo"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Sem cadastro, não há cobrança"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Anônimo — não exige conta"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não declarada; teste ao vivo a partir do Brasil respondeu 200"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para qualquer usuário"
+        },
+        "data": {
+          "level": "ok",
+          "text": "Docs informam que os dados não são armazenados nem compartilhados"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "Sites oficiais OVHcloud",
+      "addedAt": "2026-12-27",
+      "lastCheckedAt": "2026-12-27"
+    },
+    {
+      "id": "tensornet-free",
+      "name": "TensorNet Free — Qwen3 14B",
+      "provider": "TensorNet",
+      "category": "ia",
+      "benefit": "API OpenAI-compatible gratuita no modelo Qwen3 14B, sem conta, chave ou cartão: 6 requisições/minuto e 200/dia por pessoa, com limite compartilhado de 3.000/dia; as respostas rodam em GPUs da rede pública de testes FLOP.",
+      "value": "200 req/dia (6/min) — Qwen3 14B",
+      "valueNote": "Sem cadastro: qualquer texto serve de API key; a cota diária zera à 00:00 UTC e é compartilhada (3.000 req/dia no total).",
+      "grade": "A",
+      "score": 76,
+      "gradeReason": "Sem conta, cartão nem cadastro e com teste real de chat OK a partir do Brasil. Fica em A porque há um único modelo pequeno, sem tools/imagens, cota global de 3.000 req/dia e pausas periódicas de até 1h.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Sem conta, API key ou cartão; base URL https://api.tensornet.app/v1, modelo qwen/qwen3-14b (qualquer texto como chave).",
+        "Limites por pessoa: 6 requisições/minuto, 200/dia, 2 simultâneas.",
+        "Limite compartilhado de 3.000 requisições/dia e 6 simultâneas; o dia começa à 00:00 UTC.",
+        "Entrada de até 24.000 caracteres e saída de até 1.024 tokens (512 sem max_tokens); sem imagens, tools ou parâmetros de amostragem próprios.",
+        "O serviço fica grátis enquanto a rede pública de testes FLOP rodar, com pausas de até 1h a cada ~2 dias (HTTP 503); excedente retorna 429.",
+        "Não envie senhas, dados pessoais ou segredos: o site informa que não registra prompts/respostas, mas o modelo pode errar."
+      ],
+      "officialUrl": "https://api.tensornet.app",
+      "evidence": [
+        { "url": "https://api.tensornet.app", "note": "Página oficial: modelo, limites, ausência de conta/cartão, pausas e retenção.", "checkedAt": "2026-12-27" },
+        { "url": "https://api.tensornet.app/limits", "note": "Endpoint oficial de limites: 6/min, 200/dia por pessoa, 3.000/dia no total, 24.000 caracteres, 1.024 tokens.", "checkedAt": "2026-12-27" }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Sem conta ou cobrança"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Anônimo — não exige conta"
+        },
+        "region": {
+          "level": "check",
+          "text": "Sem restrição de país declarada; teste ao vivo a partir do Brasil respondeu 200"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para qualquer usuário"
+        },
+        "data": {
+          "level": "ok",
+          "text": "Site informa que prompts e respostas não são armazenados nem registrados"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "Busca por sites oficiais (EN)",
+      "addedAt": "2026-12-27",
+      "lastCheckedAt": "2026-12-27"
+    },
+    {
+      "id": "daytona-free-credits",
+      "name": "Daytona — US$ 200 em compute grátis",
+      "provider": "Daytona",
+      "category": "dev",
+      "benefit": "US$ 200 em créditos de compute para sandboxes de agentes e desenvolvimento, sem cartão de crédito para começar; depois do crédito o uso passa a ser cobrado por segundo (pay-as-you-go).",
+      "value": "US$ 200 em compute grátis",
+      "valueNote": "Prazo de validade dos créditos não informado na página de preços; após esgotar, a cobrança é por uso, por segundo.",
+      "grade": "A",
+      "score": 74,
+      "gradeReason": "Crédito alto e sem cartão para começar, útil para rodar agentes. Fica em A porque a página não diz o prazo de validade dos créditos nem disponibilidade no Brasil, e o modelo pay-as-you-go pode cobrar após o fim do crédito.",
+      "status": "active",
+      "isNew": true,
+      "permanent": false,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "validityNote": "Validade dos créditos não informada na página oficial.",
+      "conditions": [
+        "Cadastro grátis sem cartão de crédito para iniciar o trial.",
+        "Inclui US$ 200 em compute; após o crédito o uso é cobrado por segundo (vCPU US$ 0,0504/h; memória US$ 0,0162/GiB/h; armazenamento US$ 0,000108/GiB/h além dos primeiros 5 GiB).",
+        "GPUs dedicadas são cobradas à parte (preços pré-emptivos publicados).",
+        "Prazo de validade dos créditos não informado; disponibilidade no Brasil não citada."
+      ],
+      "officialUrl": "https://www.daytona.io/pricing",
+      "evidence": [
+        { "url": "https://www.daytona.io/pricing", "note": "Página oficial de preços: US$ 200 em compute, trial sem cartão, tarifas por segundo e preços de GPU.", "checkedAt": "2026-12-27" }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão para iniciar o trial"
+        },
+        "renewal": {
+          "level": "low",
+          "text": "Após os US$ 200, o uso passa a ser cobrado por segundo"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta Daytona"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não citada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Novos cadastros"
+        },
+        "data": {
+          "level": "unverified",
+          "text": "Política de retenção de dados não verificada"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "low",
+      "discoveredVia": "Busca por sites oficiais (EN)",
+      "addedAt": "2026-12-27",
+      "lastCheckedAt": "2026-12-27"
+    },
+    {
+      "id": "hf-zerogpu",
+      "name": "Hugging Face Spaces ZeroGPU",
+      "provider": "Hugging Face",
+      "category": "gpu",
+      "benefit": "GPU compartilhada (NVIDIA RTX Pro 6000 Blackwell) para Spaces: 5 minutos por dia em conta gratuita e 2 minutos/dia sem login; contas gratuitas com email verificado e mais de 30 dias podem hospedar até 2 Spaces ZeroGPU próprios.",
+      "value": "5 min/dia de GPU (conta Free) / 2 min sem login",
+      "valueNote": "A cota diária reseta 24h após o primeiro uso de GPU; o tamanho xlarge consome 2× a cota.",
+      "grade": "A",
+      "score": 76,
+      "gradeReason": "GPU grátis real e sem cartão, boa para testar e usar Spaces. Fica em A porque a cota diária é curta (5 min), o uso é só via Spaces em Gradio, e para hospedar o próprio Space a conta precisa ter mais de 30 dias e email verificado.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Usar Spaces ZeroGPU existentes é grátis para todos: 2 min/dia sem login e 5 min/dia em conta gratuita (filas baixa/média).",
+        "A cota diária reseta 24 horas após o primeiro uso de GPU.",
+        "Conta Free pode hospedar até 2 Spaces ZeroGPU se tiver email verificado e conta com mais de 30 dias.",
+        "Compatível apenas com Spaces em Gradio SDK 4+ e PyTorch 2.8+.",
+        "Créditos pré-pagos (US$ 1/10 min) além da cota são só para planos PRO, Team e Enterprise."
+      ],
+      "officialUrl": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "evidence": [
+        { "url": "https://huggingface.co/docs/hub/spaces-zerogpu", "note": "Doc oficial: cotas diárias por tipo de conta, reset em 24h, requisitos para hospedar e créditos pré-pagos.", "checkedAt": "2026-12-27" }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão para a cota diária gratuita"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Uso além da cota em conta Free não é cobrado"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Email verificado e conta com mais de 30 dias para hospedar Space próprio"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não citada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas Free em geral"
+        },
+        "data": {
+          "level": "unverified",
+          "text": "Retenção de dados nos Spaces depende de cada Space"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "Busca por sites oficiais (EN)",
+      "addedAt": "2026-12-27",
+      "lastCheckedAt": "2026-12-27"
+    },
+    {
+      "id": "acecloud-free-credits",
+      "name": "AceCloud — ₹20.000 em créditos grátis",
+      "provider": "AceCloud",
+      "category": "gpu",
+      "benefit": "Novos usuários ganham ₹20.000 (cerca de US$ 200 para contas internacionais) em créditos grátis válidos por 30 dias, sem cartão de crédito, usáveis em GPU, compute, storage, Kubernetes e bancos gerenciados.",
+      "value": "₹20.000 (~US$ 200) em créditos por 30 dias",
+      "valueNote": "Créditos não são reembolsáveis e expiram em 30 dias; depois disso o uso é faturado mensalmente (pay-as-you-go).",
+      "grade": "A",
+      "score": 72,
+      "gradeReason": "Crédito alto (~US$ 200) sem cartão e válido para GPU. Fica em A (baixo) porque os créditos expiram em 30 dias, os data centers são só Índia/EUA, a disponibilidade para contas brasileiras não é confirmada e após os créditos o uso passa a ser faturado mensalmente.",
+      "status": "active",
+      "isNew": true,
+      "permanent": false,
+      "expiresAt": null,
+      "validityAfterActivationDays": 30,
+      "validityNote": "Créditos válidos por 30 dias a partir do cadastro.",
+      "conditions": [
+        "Apenas novos usuários; cadastro por email com verificação e sem cartão de crédito.",
+        "₹20.000 em créditos (cerca de US$ 200 para contas internacionais), válidos por 30 dias e não reembolsáveis.",
+        "Créditos valem em GPU, compute, storage, Kubernetes, bancos e rede.",
+        "Data centers na Índia (Noida, Mumbai) e EUA (Atlanta); disponibilidade para contas no Brasil não citada.",
+        "Após os créditos ou 30 dias, o uso é faturado mensalmente (pay-as-you-go); instâncias paradas ainda geram custo de volume e IP reservado."
+      ],
+      "officialUrl": "https://acecloud.ai/faqs/",
+      "evidence": [
+        { "url": "https://acecloud.ai/faqs/", "note": "FAQ oficial: ₹20.000 (~US$ 200) para novos usuários, válidos por 30 dias, sem cartão, data centers e faturamento mensal.", "checkedAt": "2026-12-27" }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão para resgatar os créditos"
+        },
+        "renewal": {
+          "level": "low",
+          "text": "Após os créditos, o uso é faturado mensalmente (pay-as-you-go)"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Cadastro por email com verificação"
+        },
+        "region": {
+          "level": "check",
+          "text": "Data centers na Índia e EUA; Brasil não citado"
+        },
+        "newUser": {
+          "level": "required",
+          "text": "Apenas novos usuários"
+        },
+        "data": {
+          "level": "unverified",
+          "text": "Dados ficam na Índia ou EUA; retenção não detalhada"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": true,
+      "billingRisk": "low",
+      "discoveredVia": "Busca por sites oficiais (EN)",
       "addedAt": "2026-12-27",
       "lastCheckedAt": "2026-12-27"
     },

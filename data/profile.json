@@ -74,6 +74,20 @@
       "status": "Ativa no 9router",
       "cardBenefitId": null,
       "note": "Uso do Gemini web; não é a Gemini Developer API."
+    },
+    {
+      "provider": "OVHcloud AI Endpoints",
+      "type": "API compatível (anônimo)",
+      "status": "Ativa no 9router",
+      "cardBenefitId": "ovhcloud-ai-endpoints",
+      "note": "Conexão OpenAI-compatible 'OVHcloud Free' (prefixo ovh), modelo padrão gpt-oss-20b, acesso anônimo sem chave; testStatus active em 27/12/2026."
+    },
+    {
+      "provider": "TensorNet",
+      "type": "API compatível (sem chave)",
+      "status": "Ativa no 9router",
+      "cardBenefitId": "tensornet-free",
+      "note": "Conexão OpenAI-compatible 'TensorNet Free' (prefixo tns), modelo padrão qwen/qwen3-14b, chave placeholder; teste de chat OK e testStatus active em 27/12/2026."
     }
   ],
   "trackedTrials": [],
