@@ -2,6 +2,8 @@
 
 Catálogo de APIs, créditos de IA, GPU, nuvem e ferramentas grátis que prioriza o que dá para resgatar do Brasil, sem cartão e sem renovação surpresa. Só entra oferta com fonte oficial conferida; nota **S/A/B/C** pelo valor real depois das condições, não pelo marketing.
 
+Publicado em **https://italogustavos.github.io/api-hunter/**.
+
 ## Rodar local
 
 ```bash
@@ -31,7 +33,7 @@ Sem alerta, a patrulha fica silenciosa. `--publish` só faz commit/push quando a
 
 ## Automação local
 
-Cron do OpenCode: `0 9,15,21 * * *` (`America/Sao_Paulo`). A cada rodada, uma ação `code` faz três buscas no Keenable em um dos ciclos (X/Reddit/GitHub → LINUX DO/V2EX/site aberto → PT/ZH/EN), grava os leads com `patrol.mjs` e só manda mensagem ao chat se houver alerta. Falha total da busca avisa no máximo uma vez por dia.
+Cron do OpenCode: `0 9,15,21 * * *` (`America/Sao_Paulo`). A cada rodada, uma ação `code` faz três buscas no Keenable em um dos ciclos (X/Reddit/GitHub → LINUX DO/V2EX/site aberto → PT/ZH/EN), lê o catálogo publicado no Pages e guarda no próprio estado da automação os leads encontrados, os S já vistos e os alertas já enviados. Só manda mensagem ao chat se houver alerta. Falha total da busca ou do catálogo avisa no máximo uma vez por dia. A automação não altera o repositório; o `patrol.mjs` local continua disponível para validar, arquivar vencidos e publicar quando rodado manualmente.
 
 ## Perfil e acompanhamento
 
