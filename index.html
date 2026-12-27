@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="description" content="HUNTER — central de APIs, créditos de IA, nuvem, GPU e ferramentas grátis verificadas em fontes oficiais, com nota de risco e prazos.">
+  <title>HUNTER — Central de Benefícios Gratuitos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101510'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23c9f24a' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ff5b2e'/%3E%3Cpath d='M32 32 48 16' stroke='%23c9f24a' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Pular para os benefícios</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#hoje" aria-label="HUNTER — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M24 24 40 8" stroke="#ff5b2e" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="#ff5b2e"/></svg>
+        </span>
+        <span class="brand-text"><strong>HUNTER</strong><small>caçador de grátis verificados</small></span>
+      </a>
+      <div class="patrol-pill" title="Próxima patrulha: 3x ao dia, horário de Brasília">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>Patrulha #<span id="patrol-number">1</span> · <span id="patrol-date">—</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">Brasil · APIs · créditos de IA · nuvem · GPU · dev</p>
+        <h1 id="hero-title">Central de<br><em>Benefícios<br>Gratuitos</em></h1>
+        <p class="lede">O que é grátis de verdade, com fonte oficial, prazo na tela e o risco de cartão exposto antes de você clicar. Sem login, sem cadastro, sem resgate automático.</p>
+      </div>
+      <dl class="stats" aria-label="Resumo do catálogo">
+        <div class="stat stat-s"><dt>Nota S</dt><dd id="stat-s">—</dd><span>o melhor do garimpo</span></div>
+        <div class="stat"><dt>Ativos</dt><dd id="stat-active">—</dd><span>verificados em fonte oficial</span></div>
+        <div class="stat"><dt>Sem cartão</dt><dd id="stat-nocard">—</dd><span>ativos sem cartão obrigatório</span></div>
+        <div class="stat"><dt>Arquivados</dt><dd id="stat-archived">—</dd><span>fora do ar ou boato</span></div>
+      </dl>
+    </section>
+
+    <section class="radar" aria-label="Como ler a nota">
+      <div class="radar-tag">RADAR</div>
+      <p id="rubric-line">Nota pelo valor real após condições e riscos, não pelo marketing.</p>
+      <button type="button" class="link-btn" id="open-method">Como classificamos <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="controls" aria-label="Busca e filtros">
+      <label class="search">
+        <span class="sr-only">Buscar benefício</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Buscar API, crédito, GPU, empresa…" autocomplete="off">
+      </label>
+      <div class="select-wrap">
+        <label class="sr-only" for="category">Categoria</label>
+        <select id="category">
+          <option value="all">Todas as categorias</option>
+          <option value="ia">IA &amp; APIs</option>
+          <option value="nuvem">Nuvem &amp; Infra</option>
+          <option value="dev">Dev &amp; Ferramentas</option>
+          <option value="gpu">GPU &amp; Dados</option>
+        </select>
+      </div>
+      <label class="check" id="nocard-wrap">
+        <input type="checkbox" id="nocard">
+        <span>Sem cartão</span>
+      </label>
+    </section>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Seções"></nav>
+
+    <div class="tab-note" id="tab-note" hidden></div>
+
+    <section id="grid" class="grid" aria-live="polite" aria-label="Benefícios"></section>
+    <div id="empty" class="empty" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">HUNTER</p>
+        <p id="footer-disclaimer"></p>
+      </div>
+      <div class="footer-meta">
+        <p><span class="mono">PATRULHA</span> <span id="footer-schedule"></span></p>
+        <p><span class="mono">FONTES</span> X · Reddit · GitHub · LINUX DO · V2EX · sites oficiais</p>
+        <p><span class="mono">CONFIANÇA</span> só publica o que foi conferido em fonte oficial</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="detail" class="sheet" aria-labelledby="detail-title">
+    <div class="sheet-head">
+      <span class="sheet-grip" aria-hidden="true"></span>
+      <button type="button" class="icon-btn" id="detail-close" aria-label="Fechar detalhes">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">O HUNTER precisa de JavaScript para carregar o catálogo verificado. Ative o JavaScript para continuar.</p>
+  </noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

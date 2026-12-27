@@ -1,0 +1,53 @@
+{
+  "country": "BR",
+  "countryName": "Brasil",
+  "alertChannel": "OpenCode (este chat)",
+  "schedule": ["09:00", "15:00", "21:00"],
+  "timezone": "America/Sao_Paulo",
+  "knownAccounts": [
+    {
+      "provider": "OpenRouter",
+      "type": "API key",
+      "status": "Ativa no 9router",
+      "cardBenefitId": "openrouter-free",
+      "note": "Conexão 'openrouter' ativa; testStatus active."
+    },
+    {
+      "provider": "NVIDIA NIM",
+      "type": "API key",
+      "status": "Configurada no 9router",
+      "cardBenefitId": "nvidia-nim",
+      "note": "Teste de conexão retornou 502 (timeout upstream) em 20/10/2026."
+    },
+    {
+      "provider": "Hugging Face",
+      "type": "API key",
+      "status": "Configurada no 9router",
+      "cardBenefitId": null,
+      "note": "Sem créditos restantes em 20/10/2026 (erro 402)."
+    },
+    {
+      "provider": "AIHubMix",
+      "type": "API compatível",
+      "status": "Inativa no 9router",
+      "cardBenefitId": null,
+      "note": "Conexão configurada; isActive=false."
+    },
+    {
+      "provider": "Arena",
+      "type": "API compatível",
+      "status": "Ativa no 9router",
+      "cardBenefitId": null,
+      "note": "Conexão 'api.arena.ai' ativa; testStatus active."
+    },
+    {
+      "provider": "Gemini Web",
+      "type": "Cookie",
+      "status": "Ativa no 9router",
+      "cardBenefitId": null,
+      "note": "Uso do Gemini web; não é a Gemini Developer API."
+    }
+  ],
+  "trackedTrials": [],
+  "sources": ["X", "Reddit", "GitHub", "LINUX DO", "V2EX", "sites oficiais"]
+}
