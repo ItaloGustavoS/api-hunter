@@ -55,6 +55,20 @@
       "note": "Conexão OpenAI-compatible 'Vaaya Free' (prefixo vya), modelo padrão vaaya/free; testStatus active."
     },
     {
+      "provider": "dl.new",
+      "type": "API key",
+      "status": "Ativa no 9router",
+      "cardBenefitId": "dl-new-free",
+      "note": "Conexão OpenAI-compatible 'dl.new Free' (prefixo dl), modelo deepseek/deepseek-v4.1-flash-1214; teste de chat OK em 27/12/2026."
+    },
+    {
+      "provider": "Numes",
+      "type": "API key",
+      "status": "Ativa no 9router",
+      "cardBenefitId": "numes-free",
+      "note": "Conexão OpenAI-compatible 'Numes Free' (prefixo numes), modelo deepseek/deepseek-v4.1-flash:free; teste de chat OK em 27/12/2026 (429 intermitente de capacidade)."
+    },
+    {
       "provider": "Gemini Web",
       "type": "Cookie",
       "status": "Ativa no 9router",
