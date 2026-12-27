@@ -41,6 +41,20 @@
       "note": "Conexão 'api.arena.ai' ativa; testStatus active."
     },
     {
+      "provider": "Google AI Studio",
+      "type": "API key",
+      "status": "Ativa no 9router",
+      "cardBenefitId": "gemini-api-free",
+      "note": "Conexão 'gemini' validada em 27/12/2026; testStatus active."
+    },
+    {
+      "provider": "Vaaya",
+      "type": "API key",
+      "status": "Ativa no 9router",
+      "cardBenefitId": "vaaya-free",
+      "note": "Conexão OpenAI-compatible 'Vaaya Free' (prefixo vya), modelo padrão vaaya/free; testStatus active."
+    },
+    {
       "provider": "Gemini Web",
       "type": "Cookie",
       "status": "Ativa no 9router",
