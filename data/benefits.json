@@ -3,13 +3,664 @@
     "brand": "HUNTER",
     "title": "Central de Benefícios Gratuitos",
     "country": "Brasil",
-    "patrolNumber": 2,
-    "patrolAt": "2026-12-27",
+    "patrolNumber": 3,
+    "patrolAt": "2026-12-28",
     "nextPatrol": "3x ao dia (09h, 15h, 21h — horário de Brasília)",
     "rubric": "Nota pelo valor real após condições e riscos, não pelo marketing. S ≥ 85 · A 70–84 · B 55–69 · C < 55.",
     "disclaimer": "Só publicamos o que foi conferido em fonte oficial. 'Não verificado' significa exatamente isso. O botão de resgate é um controle local: nada aqui faz login, cadastro, pagamento ou resgate por você."
   },
   "benefits": [
+    {
+      "id": "apisfreellm-free",
+      "name": "APIsFreeLLM — modelo free-ai sem cadastro",
+      "provider": "APIsFreeLLM",
+      "category": "ia",
+      "benefit": "Endpoint OpenAI-compatible gratuito e sem chave, conta ou cadastro no modelo free-ai (~35B parâmetros, fine-tune sem censura): 1 req/s (rajadas de 3), 2 simultâneas, até 10.000 requisições ou 10 milhões de tokens por dia e por IP, contexto de 32K e respostas de até 16K tokens.",
+      "value": "10.000 req/dia ou 10M tokens/dia por IP",
+      "valueNote": "Cota diária zera à 00:00 UTC; limite de 1 req/s (rajadas curtas de 3), 2 em paralelo e apenas 16 requisições simultâneas no servidor inteiro. Sem API key: qualquer texto serve de chave.",
+      "grade": "C",
+      "score": 52,
+      "gradeReason": "Cota diária generosa e zero atrito (sem cadastro, chave ou cartão). Fica em C porque é um serviço público sem SLA, com capacidade global de só 16 requisições simultâneas, modelo ~35B sem censura e mais fraco em raciocínio longo/código, e registro de IP/User-Agent/país por requisição.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Sem chave, cadastro ou cartão: base URL https://api.apisfreellm.com/v1, modelo free-ai (qualquer string como API key); também há GET https://api.apisfreellm.com/ask?q=...",
+        "Limites por IP: 1 req/s (rajadas de 3), 2 requisições simultâneas e 10.000 req/dia ou 10M de tokens/dia (entrada+saída), o que vier primeiro; zera à 00:00 UTC.",
+        "Contexto de 32.000 tokens e saída máxima de 16.000 tokens; apenas 16 requisições simultâneas no servidor inteiro.",
+        "Excedentes retornam HTTP 429 com Retry-After; servidor ocupado retorna 503.",
+        "Registra por requisição: horário, IP, User-Agent, país, endpoint, status, tempo de resposta e tamanhos; não envie senhas, dados pessoais ou confidenciais.",
+        "Serviço experimental e sem SLA; o modelo ~35B uncensored é descrito como mais fraco em planejamento multi-etapas, fatos e bases de código grandes."
+      ],
+      "officialUrl": "https://apisfreellm.com",
+      "evidence": [
+        {
+          "url": "https://apisfreellm.com",
+          "note": "Página oficial: modelo free-ai, ausência de chave/cadastro/pagamento, limites diários e regras de uso.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://apisfreellm.com/llms.txt",
+          "note": "Resumo oficial para LLMs: base URL, limites por IP, contexto/saída, limites globais e dados registrados por requisição.",
+          "checkedAt": "2026-12-28"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão, cadastro ou pagamento"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Sem conta ou cobrança; limites apenas por IP"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Anônimo — não exige conta nem chave real"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade para o Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para qualquer usuário"
+        },
+        "data": {
+          "level": "warn",
+          "text": "Registra IP, User-Agent, país, horários, status e tamanhos por requisição; não envie dados sensíveis"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "X (@Bengz168)",
+      "addedAt": "2026-12-28",
+      "lastCheckedAt": "2026-12-28"
+    },
+    {
+      "id": "kado-free",
+      "name": "Kado — API grátis financiada por anúncios",
+      "provider": "Kado",
+      "category": "ia",
+      "benefit": "API LLM gratuita e permanente financiada por ofertas patrocinadas contextuais: modelo kado (chat e respostas, 128K de contexto) para apps comerciais, com 60 req/min e 1.000 req/dia por usuário, 2M de tokens efetivos/dia por usuário e 5 usuários diários no Sandbox. Sem cartão.",
+      "value": "60 req/min · 1.000 req/dia · 2M tokens/dia por usuário (Sandbox: 5 usuários/dia)",
+      "valueNote": "Limites por usuário que resetam à 00:00 UTC; 5 requisições simultâneas por usuário; o Sandbox tem 5 usuários distintos por dia e pode subir para Build (100) ou Launch (1.000) por revisão gratuita. Não é destinado a agentes de código pesados, batch offline, scraping ou pipelines empresariais.",
+      "grade": "B",
+      "score": 67,
+      "gradeReason": "Tier gratuito permanente, sem cartão, com limites decentes por usuário e API OpenAI-compatible. Fica em B porque é financiado por anúncios, exige email verificado e revisão de tier para escalar, é voltado a apps de consumidor (não agentes de código), pode reter prompts/respostas e hospeda em Azure nos EUA.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Managed Free permanente e sem cartão; exige verificação de email e aceita uso comercial em apps de consumidor.",
+        "Limites por usuário: 60 req/min, 1.000 req/dia UTC, 5 requisições simultâneas e 2M de tokens efetivos/dia UTC (10 tokens de cache contam como 1); janela de 128K; o quinto pedido idêntico em 120 s é bloqueado.",
+        "Limite de usuários distintos por dia: Sandbox 5 (grátis), Build 100 e Launch 1.000 por revisão gratuita; Scale sob acordo.",
+        "Modelo principal kado; kado-decisions tem cota separada; respostas podem incluir ofertas patrocinadas claramente sinalizadas e busca web embutida (até 3 rodadas).",
+        "Base OpenAI-compatible: https://api.kado.so/v1 (POST /chat/completions, POST /responses, GET /models); chaves comerciais exigem safety_identifier no body.",
+        "Não use para agentes de código pesados, batch offline, scraping ou pipelines empresariais; Managed Kado pode reter prompts e respostas para qualidade e prevenção de abuso, em Azure nos EUA."
+      ],
+      "officialUrl": "https://kado.so/free-llm-api",
+      "evidence": [
+        {
+          "url": "https://kado.so/free-llm-api",
+          "note": "Página oficial: 5 usuários diários no Sandbox, 60 req/min, 1.000 req/dia, 2M tokens/dia, 128K de contexto, sem cartão e API OpenAI-compatible.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://kado.so/overview",
+          "note": "Resumo oficial: Managed Free contínuo, sem plano pago, sem cartão, rodando em Azure nos EUA; não treina nem vende dados.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://kado.so/docs/data-retention-and-privacy",
+          "note": "Política de retenção: Managed Kado pode reter prompts e respostas para qualidade e prevenção de abuso; telemetria operacional é mantida.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://kado.so/free-ai-api-for-commercial-use",
+          "note": "Página oficial de uso comercial: regras para apps de consumidor, verificação de tiers e limites de uso.",
+          "checkedAt": "2026-12-28"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão de crédito"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Managed Free é permanente e não há plano pago de inferência; uso patrocinado não gera cobrança"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Verificação de email; safety_identifier pseudônimo obrigatório em chave comercial"
+        },
+        "region": {
+          "level": "check",
+          "text": "Hospedado em Azure (EUA); disponibilidade para o Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas verificadas"
+        },
+        "data": {
+          "level": "warn",
+          "text": "Managed Kado pode reter prompts e respostas para qualidade e prevenção de abuso; não vende nem treina com os dados"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "GitHub (yanstd888/awesome-free-ai)",
+      "addedAt": "2026-12-28",
+      "lastCheckedAt": "2026-12-28"
+    },
+    {
+      "id": "opencode-zen-free",
+      "name": "OpenCode Zen — 11 modelos grátis dentro do OpenCode",
+      "provider": "OpenCode Zen",
+      "category": "ia",
+      "benefit": "Modelos de chat grátis por tempo limitado no gateway OpenCode Zen: DeepSeek V4.1 Flash 1214 Free, MiMo-V2.6-Flash Free, Nemotron 3.5 Lightning Free, Nemotron 3.5 Super VL Free, Big Pickle, Muse Ember 1.1 Free, Tidepool Alpha Free, Iceman Free, Flint 1.1 Free, Hy4.1 flash Free e Jev 1.13 Free.",
+      "value": "11 modelos a US$ 0 no cliente OpenCode",
+      "valueNote": "Modelos gratuitos só funcionam dentro do cliente OpenCode; outros clientes recebem HTTP 403 mesmo com API key. Limites de taxa não são publicados.",
+      "grade": "B",
+      "score": 60,
+      "gradeReason": "Boa seleção de modelos de código grátis, incluindo DeepSeek V4.1 Flash com retenção zero. Fica em B porque os modelos grátis só rodam dentro do cliente OpenCode (HTTP 403 em outros clientes), as ofertas são por tempo limitado, os limites não são publicados e alguns modelos treinam com os dados.",
+      "status": "active",
+      "isNew": true,
+      "permanent": false,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Modelos grátis atuais: big-pickle, muse-ember-1.1-free, tidepool-alpha-free, iceman-free, deepseek-v4.1-flash-free, flint-v1.1-free, hy4-flash-free, mimo-v2.6-flash-free, nemotron-3.5-lightning-free, nemotron-3.5-super-vl-free e jev-1.13-free.",
+        "Os modelos de chat grátis exigem o cliente OpenCode; outros clientes recebem HTTP 403 mesmo com API key.",
+        "Ofertas por tempo limitado e sujeitas a mudança; a disponibilidade regional varia (Muse Ember 1.1 Free só em certas regiões).",
+        "Sem limite de taxa publicado; modelos gratuitos têm preço US$ 0 de entrada, cache e saída.",
+        "Privacidade varia por modelo: DeepSeek V4.1 Flash e Hy4.1 flash têm retenção zero; Big Pickle, Tidepool, Iceman e Flint podem usar dados para melhorar o modelo; Nemotron registra uso para a NVIDIA; Muse Ember retém por 30 dias."
+      ],
+      "officialUrl": "https://opencode.ai/docs/zen",
+      "evidence": [
+        {
+          "url": "https://opencode.ai/docs/zen",
+          "note": "Docs oficiais: lista de modelos grátis, preço US$ 0 e exigência de usar o cliente OpenCode.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://opencode.ai/docs/console/models/",
+          "note": "Lista oficial de IDs dos modelos de console, incluindo os 11 IDs gratuitos.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://opencode.ai/docs/console/api/inference.md",
+          "note": "Docs oficiais da API: modelos gratuitos só ficam disponíveis dentro do OpenCode; outros clientes recebem 403.",
+          "checkedAt": "2026-12-28"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão para modelos grátis; créditos só para modelos pagos"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Modelos grátis têm preço US$ 0; ofertas por tempo limitado podem sumir"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Exige conta OpenCode e o cliente OpenCode; outros clientes recebem 403"
+        },
+        "region": {
+          "level": "check",
+          "text": "Alguns modelos têm restrição regional (Muse Ember 1.1 Free); Brasil não declarado"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas OpenCode"
+        },
+        "data": {
+          "level": "warn",
+          "text": "Retenção varia por modelo: alguns usam dados para melhorar o modelo, outros têm retenção zero"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "X (busca por modelos grátis)",
+      "addedAt": "2026-12-28",
+      "lastCheckedAt": "2026-12-28"
+    },
+    {
+      "id": "munito-free",
+      "name": "Munito AI — free tier com telefone verificado",
+      "provider": "Munito AI",
+      "category": "ia",
+      "benefit": "Free tier com 1.000.000 de tokens/dia em deepseek-ai/deepseek-v4.1-flash-1214 e até 4.000.000 de tokens/dia em cada outro modelo de chat (DeepSeek 1017, Gemma 4 12B, GLM-5.3-Flash e Inkling 2 Mini estão marcados como deprecated), com API OpenAI-compatible e Anthropic Messages. Exige telefone verificado.",
+      "value": "1M tokens/dia no DeepSeek V4.1 Flash 1214; até 4M/dia por outro chat",
+      "valueNote": "Limite por organização e por modelo, zerando à 00:00 UTC; contexto máximo de 256 mil tokens somando entrada e saída. DeepSeek V4.1 Flash 1017 Abliterated não tem tier grátis.",
+      "grade": "A",
+      "score": 75,
+      "gradeReason": "Cota diária alta em modelo de ponta, sem cartão e com boa política de dados. Fica em A porque exige telefone verificado, roda em capacidade ociosa e baixa prioridade (2,5 RPM no DeepSeek 1214), tem contexto efetivo de 256K e disponibilidade no Brasil não confirmada.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Free tier disponível para conta nova com número de telefone verificado, sujeito à capacidade ociosa e com prioridade menor que o tráfego pago.",
+        "Limites diários por organização e por modelo (zeram à 00:00 UTC): deepseek-ai/deepseek-v4.1-flash-1214, deepseek-ai/deepseek-v4.1-flash-1017 e zai-org/glm-5.3-flash têm 1M de tokens/dia cada; cada outro modelo de chat tem 4M/dia.",
+        "DeepSeek V4.1 Flash 1214 no free tier: 2,5 req/min, 250 mil tokens de entrada/min e 2 mil tokens de saída/min.",
+        "Uma requisição pode usar no máximo 256 mil tokens (prompt + saída), mesmo em modelo com contexto maior; ao atingir a cota, retorna 429 free_daily_limit_exceeded até o reset.",
+        "munito/deepseek-v4.1-flash-1017-abliterated não tem tier grátis (403 paid_tier_required).",
+        "Sem cartão para o free tier; cartão só é necessário para créditos pré-pagos ou recarga automática. Hosts: https://api.munito.ai/inference/v1 (global), https://api.eu.munito.ai/inference/v1 e https://api.us.munito.ai/inference/v1."
+      ],
+      "officialUrl": "https://docs.munito.ai/rate-limits",
+      "evidence": [
+        {
+          "url": "https://munito.ai/pricing",
+          "note": "Página oficial de preços: tier Free US$ 0 com número de telefone verificado e limites diários por modelo; uso pago é pré-pago.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://docs.munito.ai/rate-limits",
+          "note": "Docs oficiais de limites: cotas diárias por modelo, 2,5 RPM no DeepSeek V4.1 Flash 1214, contexto de 256K e reset às 00:00 UTC.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://docs.munito.ai/faq",
+          "note": "FAQ oficial: conta nova com telefone verificado pode usar o free tier, sujeito à capacidade.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://docs.munito.ai/models.md",
+          "note": "Catálogo oficial de modelos: DeepSeek V4.1 Flash 1214 ativo; DeepSeek 1017, Gemma 4 12B, GLM-5.3-Flash e Inkling 2 Mini marcados como deprecated.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://docs.munito.ai/data-privacy",
+          "note": "Política de privacidade: sem armazenamento de prompts/respostas por padrão, sem treinamento com dados; retém metadados de conta/uso e hash do telefone.",
+          "checkedAt": "2026-12-28"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão para o free tier; cartão só para créditos pré-pagos ou recarga automática"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Free tier não cobra; ao atingir o limite diário as requisições retornam 429 até o reset"
+        },
+        "identity": {
+          "level": "required",
+          "text": "Telefone verificado obrigatório; hash do número é mantido para prevenir abuso"
+        },
+        "region": {
+          "level": "check",
+          "text": "Hosts global, EUA e UE; disponibilidade para o Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Conta com telefone verificado; conta com saldo zerado continua no free tier"
+        },
+        "data": {
+          "level": "ok",
+          "text": "Sem armazenamento de prompts/respostas por padrão e sem treinamento com os dados; metadados de conta/uso são mantidos"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "X (@jojeangsaing)",
+      "addedAt": "2026-12-28",
+      "lastCheckedAt": "2026-12-28"
+    },
+    {
+      "id": "sybil-free",
+      "name": "Sybil — todos os modelos abertos grátis até 1º/01/2027",
+      "provider": "Sybil",
+      "category": "ia",
+      "benefit": "Inferência grátis em todos os modelos abertos do catálogo (DeepSeek V4.1 Flash 1214, GLM 5.3 Flash, MiniMax M3.1 Flash, gpt-oss, Qwen3, Gemma 4, Nemotron e dezenas de outros), via chat e API OpenAI-compatible, até 1º/01/2027 às 9h do Pacífico (17h UTC).",
+      "value": "US$ 0 em todos os modelos do catálogo até 01/01/2027 17:00 UTC",
+      "valueNote": "Não há cota nem cobrança de créditos durante a promoção; depois dessa data não existe plano grátis — só planos pagos (a partir de US$ 20/mês) ou créditos.",
+      "grade": "A",
+      "score": 82,
+      "gradeReason": "Catálogo enorme de modelos abertos, API compatível com OpenAI e custo zero sem cartão durante a promoção. Fica em A porque acaba em 1º/01/2027, não há plano grátis depois, os limites de taxa não são publicados e requisições não pagas podem ser armazenadas.",
+      "status": "active",
+      "isNew": true,
+      "permanent": false,
+      "expiresAt": "2027-01-01T17:00:00Z",
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Inferência gratuita em todos os modelos do catálogo até 1º/01/2027 às 9h do Pacífico (17h UTC); depois só com plano pago ou créditos.",
+        "É preciso criar conta em sybil.com (email ou Google) e gerar uma API key; não há cobrança de créditos nem uso de cota durante a promoção.",
+        "API OpenAI-compatible: base URL https://api.hub.sybil.com/v1 (Chat Completions).",
+        "Não há limites de taxa publicados para a promoção; o catálogo tem dezenas de modelos abertos, com contextos variando por modelo (até 1M).",
+        "Após a promoção, os planos pagos (Starter US$ 20/mês, Pro US$ 100/mês, Max US$ 200/mês) renovam automaticamente até o cancelamento, e os créditos começam em US$ 10.",
+        "Requisições não pagas podem ser armazenadas durante a promoção; não envie dados sensíveis."
+      ],
+      "officialUrl": "https://hub.sybil.com/pricing",
+      "evidence": [
+        {
+          "url": "https://hub.sybil.com/pricing",
+          "note": "Página oficial de preços: uso grátis até 1º/01/2027 9h PT; depois planos pagos a partir de US$ 20/mês ou créditos, sem plano grátis.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://docs.sybil.com/guides/billing",
+          "note": "Docs oficiais: toda inferência é grátis até 1º/01/2027, exige API key, não consome créditos nem cota; requisições não pagas podem ser armazenadas.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://hub.sybil.com/models",
+          "note": "Catálogo oficial: dezenas de modelos abertos elegíveis (DeepSeek V4.1 Flash 1214, GLM 5.3 Flash, MiniMax M3.1 Flash, Nemotron, Qwen, Gemma 4, gpt-oss etc.).",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://docs.sybil.com/guides/getting-started",
+          "note": "Guia oficial: criar conta com email ou Google, gerar API key e usar a inferência grátis.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://docs.sybil.com/guides/text-generation",
+          "note": "Docs oficiais: API compatível com OpenAI em https://api.hub.sybil.com/v1.",
+          "checkedAt": "2026-12-28"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão para criar conta e usar a promoção; pagamento só para planos/créditos após 01/01/2027"
+        },
+        "renewal": {
+          "level": "warn",
+          "text": "Grátis até 01/01/2027 17:00 UTC; depois só com plano pago (renovação automática) ou créditos"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Conta Sybil via email ou Google + API key"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas novas e existentes"
+        },
+        "data": {
+          "level": "warn",
+          "text": "Requisições não pagas podem ser armazenadas durante a promoção"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "X (@ShuaiMilo / @nexai_sbus)",
+      "addedAt": "2026-12-28",
+      "lastCheckedAt": "2026-12-28"
+    },
+    {
+      "id": "uncensoredlabs-free",
+      "name": "UncensoredLabs — modelos Abliterated :free",
+      "provider": "UncensoredLabs",
+      "category": "ia",
+      "benefit": "Acesso gratuito por tempo limitado, via IDs :free, a três modelos abliterated sem filtro: qwen4-35b-a3b-abliterated:free (10 RPM, 2 simultâneas, 256K/32K), muse-glimmer-1.5-abliterated:free (10 RPM, 2 simultâneas, 256K/32K) e mistral-5-nano-abliterated:free (10 RPM, 1 simultânea, 128K/32K); sem cartão e com US$ 0,10 de crédito de teste.",
+      "value": "3 modelos :free (até 256K de contexto, 32K de saída) + US$ 0,10 de crédito",
+      "valueNote": "Tier grátis por tempo limitado; os limites são por RPM e concorrência, sem cota diária informada nas páginas atuais. Também há US$ 0,10 de crédito de teste único para contas novas elegíveis.",
+      "grade": "B",
+      "score": 60,
+      "gradeReason": "Três modelos abertos sem cartão, com contexto grande e crédito de teste. Fica em B porque o tier grátis é explicitamente temporário, os modelos são abliterated (sem filtros de segurança), o acesso é limitado por RPM/concorrência e a disponibilidade no Brasil não é declarada.",
+      "status": "active",
+      "isNew": true,
+      "permanent": false,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Modelos gratuitos atuais (todos com sufixo :free): qwen4-35b-a3b-abliterated:free, muse-glimmer-1.5-abliterated:free e mistral-5-nano-abliterated:free.",
+        "Limites :free: Qwen4 e Muse Glimmer 10 req/min, 2 simultâneas, 256K de contexto e 32K de saída; Mistral 5 Nano 10 req/min, 1 simultânea, 128K de contexto e 32K de saída.",
+        "Tier gratuito por tempo limitado; o provedor pode encerrar ou mudar as regras sem aviso.",
+        "Sem cartão: o crédito de teste de US$ 0,10 é único para contas novas elegíveis; contas criadas com Account Key anônima, email ou OAuth passam por checagem antiaabuso.",
+        "Contas com email verificado podem usar os modelos :free sem saldo; usar o ID base com créditos pré-pagos cobra o lane prioritário.",
+        "Base URL OpenAI-compatible: https://uncensoredlabs.dev/v1 (Chat Completions, Responses e Messages).",
+        "Embora a política diga 'zero prompt logs', os modelos são abliterated e há retenção de metadados de uso/cobrança."
+      ],
+      "officialUrl": "https://uncensoredlabs.dev/pricing",
+      "evidence": [
+        {
+          "url": "https://uncensoredlabs.dev/pricing",
+          "note": "Página oficial de preços: três modelos marcados como Free tier, top-ups apenas em cripto e sem cartão/KYC.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://uncensoredlabs.dev/llms.txt",
+          "note": "Resumo oficial: acesso :free por tempo limitado nos três modelos, crédito de teste de US$ 0,10 sem cartão e elegibilidade para contas novas.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://uncensoredlabs.dev/models/qwen4-35b-a3b-abliterated",
+          "note": "Página oficial do modelo: :free com 10 RPM, 2 simultâneas, 256K de contexto e 32K de saída.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://uncensoredlabs.dev/models/muse-glimmer-1.5-abliterated",
+          "note": "Página oficial do modelo: :free com 10 RPM, 2 simultâneas, 256K de contexto e 32K de saída.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://uncensoredlabs.dev/models/mistral-5-nano-abliterated",
+          "note": "Página oficial do modelo: :free com 10 RPM, 1 simultânea, 128K de contexto e 32K de saída.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://uncensoredlabs.dev/docs",
+          "note": "Docs oficiais: API OpenAI-compatible e retenção apenas de metadados de uso/cobrança, sem armazenar mensagens ou respostas.",
+          "checkedAt": "2026-12-28"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão; crédito de teste e tier :free não exigem pagamento"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Uso via :free não consome créditos pré-pagos"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Conta com Account Key anônima, email ou OAuth; liberação do tier grátis/crédito passa por checagem antiaabuso"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Tier :free para contas verificadas; crédito de teste só para contas novas elegíveis"
+        },
+        "data": {
+          "level": "ok",
+          "text": "Sem registro de prompts/respostas; apenas metadados de uso e cobrança são armazenados"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "GitHub (issue #106)",
+      "addedAt": "2026-12-28",
+      "lastCheckedAt": "2026-12-28"
+    },
+    {
+      "id": "tokenharbor-free",
+      "name": "Token Harbor — DeepSeek V4.1 Flash e MiMo V2.6 Flash :free",
+      "provider": "Token Harbor",
+      "category": "ia",
+      "benefit": "Modelos gratuitos explícitos deepseek-v4.1-flash:free e mimo-v2.6-flash:free (contexto de 1,05M e saída de 128K), com US$ 0 por token e cota grátis que nunca desconta do saldo. API OpenAI-compatible e Anthropic-compatible.",
+      "value": "Free allowance em janela rolante de 7×24h; modelos :free a US$ 0",
+      "valueNote": "O provedor não publica o valor da cota: ela é medida pelo valor de tabela do uso e aparece como barra de 0–100% no painel; fora de pico gasta menos cota. Nem toda conta recebe a cota grátis.",
+      "grade": "A",
+      "score": 74,
+      "gradeReason": "Dois modelos fortes, sem cartão, com boa janela semanal e API compatível com OpenAI/Anthropic. Fica em A porque o valor da cota não é público, a elegibilidade varia por conta, o free é promocional/sujeito a mudança e as rotas grátis seguem regras próprias de compartilhamento de dados.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Modelos gratuitos atuais: deepseek-v4.1-flash:free e mimo-v2.6-flash:free (US$ 0 por 1M de tokens de entrada e saída).",
+        "O primeiro pedido grátis inicia uma janela pessoal rolante de 7×24h; a cota é medida pelo valor de tabela do uso (barra 0–100% no painel), não por número fixo de requisições.",
+        "Fora do horário de pico (fora de seg–sex 01h–04h e 06h–10h UTC) a requisição consome menos cota; cache de entrada do DeepSeek tem tarifa própria.",
+        "Conta grátis sem cartão (carteira começa em US$ 0); não há crédito de boas-vindas.",
+        "A cota grátis não está disponível para toda conta: se o painel mostrar 'Not available', :free retorna free_tier_limit_reached e não volta na próxima janela.",
+        "Limites de conta grátis: 60 req/min e 1.800 req/hora por conta; 100 req/min e 3.000 req/hora por IP.",
+        "Base URL OpenAI-compatible: https://tokenharbor.ai/v1; modelos :free nunca cobram o saldo; IDs sem :free são pagos."
+      ],
+      "officialUrl": "https://tokenharbor.ai/pricing",
+      "evidence": [
+        {
+          "url": "https://tokenharbor.ai/pricing",
+          "note": "Página oficial de preços: plano Free US$ 0, modelos DeepSeek V4.1 Flash e MiMo V2.6 Flash, cota em janela rolante de 7 dias e sem cartão.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://tokenharbor.ai/models?category=free",
+          "note": "Página oficial de modelos: lista atual com 2 modelos :free, contexto de 1,05M e saída de 128K.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://tokenharbor.ai/docs/getting-started/quickstart",
+          "note": "Quickstart oficial: conta grátis, sem cartão, carteira em US$ 0 e requisições imediatas nos modelos :free.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://tokenharbor.ai/docs/billing/cashback",
+          "note": "Docs de recompensas: janela pessoal 7×24h iniciada no primeiro pedido grátis, cota por valor de tabela e :free nunca cobra saldo.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://tokenharbor.ai/docs/api/rate-limits",
+          "note": "Limites oficiais para contas grátis: 60 req/min e 1.800/hora por conta; 100/min e 3.000/hora por IP.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://tokenharbor.ai/faq",
+          "note": "FAQ oficial: conta grátis sem cartão e sem crédito de inscrição; restrições apenas a Afeganistão, Belarus, China continental, Cuba, Hong Kong, Irã, Coreia do Norte, Mianmar, Macau, Rússia, Síria, Venezuela e Crimeia/Donetsk/Luhansk.",
+          "checkedAt": "2026-12-28"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Conta grátis sem cartão; cartão só para Passes pagos"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Modelos :free nunca descontam do saldo; Passes pagos não são acionados"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Conta gratuita; a cota grátis não é liberada para todas as contas e pode aparecer 'Not available'"
+        },
+        "region": {
+          "level": "ok",
+          "text": "Brasil permitido (restrições apenas aos países listados no FAQ)"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas elegíveis; sem crédito de boas-vindas"
+        },
+        "data": {
+          "level": "warn",
+          "text": "Tráfego :free segue a configuração de compartilhamento de dados do painel; comprar um Pass não altera isso e prompts podem ser lidos por equipe/provedores"
+        }
+      },
+      "brazil": "sim",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "X (busca por modelos grátis)",
+      "addedAt": "2026-12-28",
+      "lastCheckedAt": "2026-12-28"
+    },
+    {
+      "id": "orcarouter-free",
+      "name": "OrcaRouter — DeepSeek V4.1 Flash e GLM-5.3 Flash :free",
+      "provider": "OrcaRouter",
+      "category": "ia",
+      "benefit": "Dois modelos gratuitos com roteamento explícito -free: deepseek/deepseek-v4.1-flash-1214-free e z-ai/glm-5.3-flash-free, com US$ 0 por requisição e sem cobrança no saldo. A API é OpenAI-compatible (Chat Completions/Responses e Anthropic Messages).",
+      "value": "10 RPM / 50 req/dia; até 20 RPM / 800 dia com US$ 20 de gasto vitalício",
+      "valueNote": "Limites publicados ao vivo em /api/free-package/public; o DeepSeek tem teto próprio de 100 RPM / 500 dia após US$ 20. Contas sem recarga ficam no nível inicial e têm um teto pequeno de tokens de prompt por requisição (número não divulgado).",
+      "grade": "A",
+      "score": 72,
+      "gradeReason": "Dois modelos de ponta de graça, sem cartão declarado e API compatível com OpenAI. Fica em A porque o nível inicial é curto (10 RPM e 50 req/dia, com teto de prompt não divulgado), o dia zera às 00:00 UTC e o acesso grátis exige conta GitHub estabelecida vinculada ao workspace.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Modelos gratuitos atuais (consultados em 28/12/2026): deepseek/deepseek-v4.1-flash-1214-free e z-ai/glm-5.3-flash-free; o catálogo gratuito roda e pode mudar.",
+        "Conta sem recarga: 10 req/min e 50 req/dia; acima de US$ 20 de gasto vitalício: 20 req/min e 800 req/dia (DeepSeek tem nível próprio: 100 req/min e 500 req/dia).",
+        "O balde diário zera às 00:00 UTC; modelos -free nunca fazem fallback para rota paga e o excedente retorna HTTP 429.",
+        "Contas no nível inicial têm limite de tokens de prompt por requisição (número não publicado; excedente retorna 400 err_free_prompt_cap).",
+        "É preciso vincular ao workspace uma conta GitHub com tempo de registro; sem isso o acesso grátis retorna 429 err_free_access_denied.",
+        "Base URL: https://api.orcarouter.ai/v1 — Chat Completions/Responses (OpenAI) e Messages (Anthropic)."
+      ],
+      "officialUrl": "https://orcarouter.ai/models/deepseek/deepseek-v4.1-flash-1214-free",
+      "evidence": [
+        {
+          "url": "https://orcarouter.ai/models/deepseek/deepseek-v4.1-flash-1214-free",
+          "note": "Página oficial do modelo: preço US$ 0 por requisição, contexto de 1.048.576 tokens, saída máxima de 384K e execução em Cingapura.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://docs.orcarouter.ai/routing/free-models",
+          "note": "Docs oficiais: sufixo -free, limites por RPM/dia, níveis por gasto vitalício, teto de prompt e exigência de GitHub vinculado.",
+          "checkedAt": "2026-12-28"
+        },
+        {
+          "url": "https://api.orcarouter.ai/api/free-package/public",
+          "note": "Endpoint público de limites (consultado em 28/12/2026): modelos gratuitos ativos e níveis 10 RPM/50 dia (US$ 0) e 20 RPM/800 dia (US$ 20).",
+          "checkedAt": "2026-12-28"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "unverified",
+          "text": "Não há exigência de cartão explícita nas páginas consultadas; recarga é opcional para subir de nível"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Modelos -free nunca fazem fallback para rota paga"
+        },
+        "identity": {
+          "level": "required",
+          "text": "API key + conta GitHub com tempo de registro vinculada ao workspace; sem isso o acesso grátis é negado"
+        },
+        "region": {
+          "level": "check",
+          "text": "Modelos rodam em Cingapura; disponibilidade para o Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas elegíveis"
+        },
+        "data": {
+          "level": "unverified",
+          "text": "Política de retenção específica das rotas grátis não detalhada nas páginas consultadas"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "X (@OrcaRouter)",
+      "addedAt": "2026-12-28",
+      "lastCheckedAt": "2026-12-28"
+    },
     {
       "id": "aws-free-plan",
       "name": "AWS Free Plan",
@@ -22,7 +673,7 @@
       "score": 95,
       "gradeReason": "Maior valor de crédito do achado, sem cartão para a maioria dos novos clientes, encerramento automático e sem risco de cobrança surpresa.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": false,
       "expiresAt": null,
       "validityAfterActivationDays": 180,
@@ -35,15 +686,38 @@
       ],
       "officialUrl": "https://aws.amazon.com/free/",
       "evidence": [
-        { "url": "https://aws.amazon.com/free/free-tier-faqs/", "note": "FAQ oficial: US$ 100 na criação + até US$ 100 extras, créditos por até 6 meses, conta encerra sozinha e não cobra sem conversão para Paid.", "checkedAt": "2026-12-27" },
-        { "url": "https://aws.amazon.com/free/", "note": "Página oficial do Free Plan e serviços always-free.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://aws.amazon.com/free/free-tier-faqs/",
+          "note": "FAQ oficial: US$ 100 na criação + até US$ 100 extras, créditos por até 6 meses, conta encerra sozinha e não cobra sem conversão para Paid.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://aws.amazon.com/free/",
+          "note": "Página oficial do Free Plan e serviços always-free.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Não exige cartão para a maioria dos novos clientes" },
-        "renewal": { "level": "none", "text": "Conta Free encerra sozinha; não cobra sem upgrade para Paid" },
-        "identity": { "level": "possible", "text": "Verificação de identidade pode ser pedida" },
-        "region": { "level": "ok", "text": "Global, exceto China e GovCloud" },
-        "newUser": { "level": "required", "text": "Só para novos clientes AWS" }
+        "card": {
+          "level": "none",
+          "text": "Não exige cartão para a maioria dos novos clientes"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Conta Free encerra sozinha; não cobra sem upgrade para Paid"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Verificação de identidade pode ser pedida"
+        },
+        "region": {
+          "level": "ok",
+          "text": "Global, exceto China e GovCloud"
+        },
+        "newUser": {
+          "level": "required",
+          "text": "Só para novos clientes AWS"
+        }
       },
       "brazil": "sim",
       "newUserOnly": true,
@@ -64,7 +738,7 @@
       "score": 93,
       "gradeReason": "API de modelo frontier com free tier real, sem cartão e com Brasil listado explicitamente. Perde pontos por usar dados do tier gratuito para melhorar produtos Google e excluir os modelos topo.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -76,17 +750,47 @@
       ],
       "officialUrl": "https://ai.google.dev/gemini-api/docs/rate-limits",
       "evidence": [
-        { "url": "https://ai.google.dev/gemini-api/docs/rate-limits", "note": "Free tier por modelo; projetos novos começam sem billing.", "checkedAt": "2026-12-27" },
-        { "url": "https://ai.google.dev/gemini-api/docs/available-regions", "note": "Brasil listado entre as regiões disponíveis.", "checkedAt": "2026-12-27" },
-        { "url": "https://ai.google.dev/gemini-api/docs/terms?hl=en", "note": "Uso não pago: conteúdo enviado e respostas podem ser usados para melhorar produtos e tecnologias de ML do Google.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+          "note": "Free tier por modelo; projetos novos começam sem billing.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/available-regions",
+          "note": "Brasil listado entre as regiões disponíveis.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/terms?hl=en",
+          "note": "Uso não pago: conteúdo enviado e respostas podem ser usados para melhorar produtos e tecnologias de ML do Google.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão no free tier" },
-        "renewal": { "level": "none", "text": "Não cobra sem você configurar billing" },
-        "identity": { "level": "none", "text": "Apenas conta Google" },
-        "region": { "level": "ok", "text": "Brasil listado oficialmente" },
-        "newUser": { "level": "none", "text": "Disponível para projetos novos" },
-        "data": { "level": "warn", "text": "Tier gratuito: prompts e respostas podem ser usados para melhorar produtos Google" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão no free tier"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Não cobra sem você configurar billing"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Apenas conta Google"
+        },
+        "region": {
+          "level": "ok",
+          "text": "Brasil listado oficialmente"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para projetos novos"
+        },
+        "data": {
+          "level": "warn",
+          "text": "Tier gratuito: prompts e respostas podem ser usados para melhorar produtos Google"
+        }
       },
       "brazil": "sim",
       "newUserOnly": false,
@@ -107,7 +811,7 @@
       "score": 92,
       "gradeReason": "Um dos pacotes gratuitos mais completos para backend, storage e IA em edge, com cotas generosas e sem cartão mencionado. Exige atenção: parte dos modelos pesados do Workers AI passou a exigir Workers Paid em 28/07/2026.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -121,16 +825,43 @@
       ],
       "officialUrl": "https://developers.cloudflare.com/workers/platform/limits/",
       "evidence": [
-        { "url": "https://developers.cloudflare.com/workers/platform/limits/", "note": "Limites do plano Workers Free.", "checkedAt": "2026-12-27" },
-        { "url": "https://developers.cloudflare.com/workers-ai/platform/pricing", "note": "10 mil Neurons/dia grátis; modelos pesados exigem Workers Paid desde 28/07/2026.", "checkedAt": "2026-12-27" },
-        { "url": "https://developers.cloudflare.com/r2/pricing/", "note": "R2: 10 GB-mês, 1M Class A, 10M Class B, egress grátis.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://developers.cloudflare.com/workers/platform/limits/",
+          "note": "Limites do plano Workers Free.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing",
+          "note": "10 mil Neurons/dia grátis; modelos pesados exigem Workers Paid desde 28/07/2026.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://developers.cloudflare.com/r2/pricing/",
+          "note": "R2: 10 GB-mês, 1M Class A, 10M Class B, egress grátis.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão mencionado para o plano Free" },
-        "renewal": { "level": "none", "text": "Excedente falha/retorna 429; não cobra no Free" },
-        "identity": { "level": "none", "text": "Apenas conta Cloudflare" },
-        "region": { "level": "ok", "text": "Global" },
-        "newUser": { "level": "none", "text": "Disponível para qualquer conta" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão mencionado para o plano Free"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Excedente falha/retorna 429; não cobra no Free"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Apenas conta Cloudflare"
+        },
+        "region": {
+          "level": "ok",
+          "text": "Global"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para qualquer conta"
+        }
       },
       "brazil": "sim",
       "newUserOnly": false,
@@ -151,7 +882,7 @@
       "score": 88,
       "gradeReason": "Copiloto de código útil no dia a dia, gratuito, individual e sem cartão mencionado. Não serve para uso via organização/enterprise e tem limites menores que os planos pagos.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -163,15 +894,38 @@
       ],
       "officialUrl": "https://github.com/features/copilot/plans",
       "evidence": [
-        { "url": "https://docs.github.com/en/copilot/get-started/plans", "note": "Planos do Copilot e restrições do plano individual.", "checkedAt": "2026-12-27" },
-        { "url": "https://github.com/features/copilot/plans", "note": "Página oficial de planos atualizada em 16/12/2026: 2.000 completions/mês e allowance de AI Credits no Free.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://docs.github.com/en/copilot/get-started/plans",
+          "note": "Planos do Copilot e restrições do plano individual.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://github.com/features/copilot/plans",
+          "note": "Página oficial de planos atualizada em 16/12/2026: 2.000 completions/mês e allowance de AI Credits no Free.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão mencionado" },
-        "renewal": { "level": "none", "text": "Plano gratuito; não há cobrança automática sem assinar plano pago" },
-        "identity": { "level": "none", "text": "Conta GitHub individual" },
-        "region": { "level": "check", "text": "Não há exclusão do Brasil nas docs; disponibilidade regional não detalhada" },
-        "newUser": { "level": "none", "text": "Para qualquer conta individual sem org/enterprise" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão mencionado"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Plano gratuito; não há cobrança automática sem assinar plano pago"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta GitHub individual"
+        },
+        "region": {
+          "level": "check",
+          "text": "Não há exclusão do Brasil nas docs; disponibilidade regional não detalhada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Para qualquer conta individual sem org/enterprise"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -192,7 +946,7 @@
       "score": 88,
       "gradeReason": "API de inferência de ponta com plano Free real, cotas diárias claras e sem cartão mencionado. Perde pontos pelos limites modestos e por não haver confirmação explícita de disponibilidade no Brasil.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -204,15 +958,38 @@
       ],
       "officialUrl": "https://console.groq.com/docs/rate-limits?plan=free",
       "evidence": [
-        { "url": "https://console.groq.com/docs/rate-limits.md", "note": "Tabela de limites por modelo e plano, incluindo GPT-OSS 120B/20B no Free.", "checkedAt": "2026-12-27" },
-        { "url": "https://console.groq.com/settings/billing/plans", "note": "Plano Free listado a US$ 0.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://console.groq.com/docs/rate-limits.md",
+          "note": "Tabela de limites por modelo e plano, incluindo GPT-OSS 120B/20B no Free.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://console.groq.com/settings/billing/plans",
+          "note": "Plano Free listado a US$ 0.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão mencionado para o plano Free" },
-        "renewal": { "level": "none", "text": "Sem cobrança no plano Free" },
-        "identity": { "level": "none", "text": "Apenas conta Groq" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não citada explicitamente" },
-        "newUser": { "level": "none", "text": "Disponível para contas Free" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão mencionado para o plano Free"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Sem cobrança no plano Free"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Apenas conta Groq"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não citada explicitamente"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas Free"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -233,7 +1010,7 @@
       "score": 87,
       "gradeReason": "Ambiente de desenvolvimento completo na nuvem, com cota mensal recorrente e proteção contra cobrança quando não há cartão. Perde pontos porque, com cartão cadastrado, o excedente é cobrado, e organizações/enterprise ficam de fora.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -245,14 +1022,33 @@
       ],
       "officialUrl": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
       "evidence": [
-        { "url": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces", "note": "120 h core + 15 GB-mês storage no GitHub Free; regras de bloqueio e cobrança de excedente.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+          "note": "120 h core + 15 GB-mês storage no GitHub Free; regras de bloqueio e cobrança de excedente.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem meio de pagamento o uso é bloqueado, não cobrado" },
-        "renewal": { "level": "risk", "text": "Com cartão cadastrado, o excedente é cobrado; sem cartão, bloqueia" },
-        "identity": { "level": "none", "text": "Conta GitHub pessoal" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não citada nas docs de billing" },
-        "newUser": { "level": "none", "text": "GitHub Free pessoal, sem org/enterprise" }
+        "card": {
+          "level": "none",
+          "text": "Sem meio de pagamento o uso é bloqueado, não cobrado"
+        },
+        "renewal": {
+          "level": "risk",
+          "text": "Com cartão cadastrado, o excedente é cobrado; sem cartão, bloqueia"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta GitHub pessoal"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não citada nas docs de billing"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "GitHub Free pessoal, sem org/enterprise"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -273,7 +1069,7 @@
       "score": 86,
       "gradeReason": "GPU real para treinar e rodar modelos sem cartão, com cota semanal renovável. Exige verificação de telefone e a disponibilidade da GPU pode variar com a demanda.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -286,16 +1082,42 @@
       ],
       "officialUrl": "https://www.kaggle.com/docs/efficient-gpu-usage",
       "evidence": [
-        { "url": "https://www.kaggle.com/docs/efficient-gpu-usage", "note": "Guia oficial de uso de GPU: 30 h/semana, reset semanal e limite de sessão.", "checkedAt": "2026-12-27" },
-        { "url": "https://www.kaggle.com/product-feedback/751699", "note": "Verificação de telefone obrigatória para acesso a GPUs.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://www.kaggle.com/docs/efficient-gpu-usage",
+          "note": "Guia oficial de uso de GPU: 30 h/semana, reset semanal e limite de sessão.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://www.kaggle.com/product-feedback/751699",
+          "note": "Verificação de telefone obrigatória para acesso a GPUs.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão mencionado" },
-        "renewal": { "level": "none", "text": "Cota semanal gratuita; não há cobrança automática" },
-        "identity": { "level": "required", "text": "Verificação de telefone obrigatória para GPU" },
-        "region": { "level": "check", "text": "Brasil não é excluído nas docs; disponibilidade não detalhada" },
-        "newUser": { "level": "none", "text": "Disponível para contas Kaggle" },
-        "data": { "level": "unverified", "text": "Privacidade depende da configuração de visibilidade do notebook" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão mencionado"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Cota semanal gratuita; não há cobrança automática"
+        },
+        "identity": {
+          "level": "required",
+          "text": "Verificação de telefone obrigatória para GPU"
+        },
+        "region": {
+          "level": "check",
+          "text": "Brasil não é excluído nas docs; disponibilidade não detalhada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas Kaggle"
+        },
+        "data": {
+          "level": "unverified",
+          "text": "Privacidade depende da configuração de visibilidade do notebook"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -316,7 +1138,7 @@
       "score": 84,
       "gradeReason": "Volume semanal muito útil para agentes de código, sem cartão e sem risco de overage. Fica em A porque exige conta GitHub com idade mínima, pode recusar contas novas e a região não é declarada.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -329,16 +1151,42 @@
       ],
       "officialUrl": "https://dl.new/free",
       "evidence": [
-        { "url": "https://dl.new/free", "note": "Página oficial: ~10M tokens/semana, cache, reset semanal, regras de conta e ausência de cartão.", "checkedAt": "2026-12-27" },
-        { "url": "https://dl.new/terms", "note": "Termos: elegibilidade, uso aceitável e armazenamento de prompts.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://dl.new/free",
+          "note": "Página oficial: ~10M tokens/semana, cache, reset semanal, regras de conta e ausência de cartão.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://dl.new/terms",
+          "note": "Termos: elegibilidade, uso aceitável e armazenamento de prompts.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão" },
-        "renewal": { "level": "none", "text": "Ao atingir o limite pausa; nunca cobra overage" },
-        "identity": { "level": "possible", "text": "Login GitHub com verificação de idade; contas novas podem ser recusadas" },
-        "region": { "level": "check", "text": "Região não informada" },
-        "newUser": { "level": "none", "text": "Disponível para contas GitHub elegíveis" },
-        "data": { "level": "ok", "text": "Prompts e outputs pertencem ao usuário e não são armazenados pela dl.new" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Ao atingir o limite pausa; nunca cobra overage"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Login GitHub com verificação de idade; contas novas podem ser recusadas"
+        },
+        "region": {
+          "level": "check",
+          "text": "Região não informada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas GitHub elegíveis"
+        },
+        "data": {
+          "level": "ok",
+          "text": "Prompts e outputs pertencem ao usuário e não são armazenados pela dl.new"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -359,7 +1207,7 @@
       "score": 83,
       "gradeReason": "Cota diária generosa, multimodal e sem cartão, com boa política de dados. Fica em A porque exige conta GitHub com 90+ dias e não promete uptime para os modelos grátis.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -372,15 +1220,37 @@
       ],
       "officialUrl": "https://vaaya.ai/free-llm-api",
       "evidence": [
-        { "url": "https://vaaya.ai/free-llm-api", "note": "Página oficial: 200k tokens/dia, 30 RPM, regras de conta GitHub, limites de áudio/embeddings e política de dados.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://vaaya.ai/free-llm-api",
+          "note": "Página oficial: 200k tokens/dia, 30 RPM, regras de conta GitHub, limites de áudio/embeddings e política de dados.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão (taxa opcional de US$ 1 só para contas GitHub novas)" },
-        "renewal": { "level": "none", "text": "Sem cobrança automática no nível grátis" },
-        "identity": { "level": "possible", "text": "Conta GitHub com ≥90 dias (ou taxa única para contas novas)" },
-        "region": { "level": "ok", "text": "Brasil não bloqueado; indisponível na China continental" },
-        "newUser": { "level": "none", "text": "Disponível para contas GitHub elegíveis" },
-        "data": { "level": "ok", "text": "Prompts não são usados para treino nem armazenados, segundo a Vaaya" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão (taxa opcional de US$ 1 só para contas GitHub novas)"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Sem cobrança automática no nível grátis"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Conta GitHub com ≥90 dias (ou taxa única para contas novas)"
+        },
+        "region": {
+          "level": "ok",
+          "text": "Brasil não bloqueado; indisponível na China continental"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas GitHub elegíveis"
+        },
+        "data": {
+          "level": "ok",
+          "text": "Prompts não são usados para treino nem armazenados, segundo a Vaaya"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -401,7 +1271,7 @@
       "score": 83,
       "gradeReason": "É o substituto oficial do Gemini CLI para indivíduos, com modelo Gemini 4 Hydrogen e CLI incluídos. Fica em A porque a cota semanal não tem número público e a disponibilidade no Brasil não foi verificada explicitamente.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -414,16 +1284,43 @@
       ],
       "officialUrl": "https://antigravity.google/pricing",
       "evidence": [
-        { "url": "https://antigravity.google/pricing", "note": "Página oficial de preços: plano Free US$ 0/mês.", "checkedAt": "2026-12-27" },
-        { "url": "https://antigravity.google/docs/plans", "note": "Planos e recursos incluídos no Free.", "checkedAt": "2026-12-27" },
-        { "url": "https://docs/models", "note": "Modelos disponíveis por plano; Gemini 4 Hydrogen no Free.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://antigravity.google/pricing",
+          "note": "Página oficial de preços: plano Free US$ 0/mês.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://antigravity.google/docs/plans",
+          "note": "Planos e recursos incluídos no Free.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://docs/models",
+          "note": "Modelos disponíveis por plano; Gemini 4 Hydrogen no Free.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão mencionado" },
-        "renewal": { "level": "none", "text": "Plano gratuito; sem cobrança automática" },
-        "identity": { "level": "none", "text": "Conta Google" },
-        "region": { "level": "check", "text": "Brasil não verificado explicitamente" },
-        "newUser": { "level": "none", "text": "Disponível para contas Google" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão mencionado"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Plano gratuito; sem cobrança automática"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta Google"
+        },
+        "region": {
+          "level": "check",
+          "text": "Brasil não verificado explicitamente"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas Google"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -444,7 +1341,7 @@
       "score": 82,
       "gradeReason": "Gateway com dezenas de modelos gratuitos e opção de subir o limite diário. Fica em A porque a privacidade e a qualidade dependem do provedor de cada modelo :free e o limite sem compras é baixo.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -457,15 +1354,37 @@
       ],
       "officialUrl": "https://openrouter.ai/docs/api_reference/limits",
       "evidence": [
-        { "url": "https://openrouter.ai/docs/api_reference/limits", "note": "Limites oficiais de modelos :free (20 RPM; 50 ou 1.000 req/dia conforme créditos comprados).", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://openrouter.ai/docs/api_reference/limits",
+          "note": "Limites oficiais de modelos :free (20 RPM; 50 ou 1.000 req/dia conforme créditos comprados).",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão para usar modelos :free" },
-        "renewal": { "level": "none", "text": "Sem cobrança automática; compras de crédito são manuais" },
-        "identity": { "level": "none", "text": "Conta OpenRouter" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não citada explicitamente" },
-        "newUser": { "level": "none", "text": "Disponível para contas existentes" },
-        "data": { "level": "warn", "text": "Privacidade varia conforme o provedor de cada modelo :free" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão para usar modelos :free"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Sem cobrança automática; compras de crédito são manuais"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta OpenRouter"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não citada explicitamente"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas existentes"
+        },
+        "data": {
+          "level": "warn",
+          "text": "Privacidade varia conforme o provedor de cada modelo :free"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -486,7 +1405,7 @@
       "score": 82,
       "gradeReason": "Catálogo amplo de modelos de IA sem cartão de crédito e com endpoint compatível com OpenAI. O valor não é divulgado, os limites não são publicados e o tier é de teste (não é garantido para produção). Conta já configurada no seu 9router.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": false,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -499,14 +1418,33 @@
       ],
       "officialUrl": "https://build.nvidia.com/llms.txt",
       "evidence": [
-        { "url": "https://build.nvidia.com/llms.txt", "note": "Resumo oficial do site: free trial tier em todos os modelos, sem cartão, login para API key e base URL.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://build.nvidia.com/llms.txt",
+          "note": "Resumo oficial do site: free trial tier em todos os modelos, sem cartão, login para API key e base URL.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão de crédito" },
-        "renewal": { "level": "none", "text": "Free trial sem cobrança automática" },
-        "identity": { "level": "none", "text": "Login para gerar API key" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não detalhada; catálogo global" },
-        "newUser": { "level": "none", "text": "Disponível para contas NVIDIA" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão de crédito"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Free trial sem cobrança automática"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Login para gerar API key"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não detalhada; catálogo global"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas NVIDIA"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -527,7 +1465,7 @@
       "score": 81,
       "gradeReason": "Crédito alto e camada gratuita permanente forte. Fica em A porque exige cartão ou outro meio de pagamento válido, é exclusivo para quem nunca foi cliente pagante e a verificação pode ser mais rígida.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": false,
       "expiresAt": null,
       "validityAfterActivationDays": 90,
@@ -541,14 +1479,33 @@
       ],
       "officialUrl": "https://docs.cloud.google.com/free/docs/free-cloud-features",
       "evidence": [
-        { "url": "https://docs.cloud.google.com/free/docs/free-cloud-features", "note": "Página oficial: US$ 300 por 90 dias, produtos always-free e regras de elegibilidade.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+          "note": "Página oficial: US$ 300 por 90 dias, produtos always-free e regras de elegibilidade.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "required", "text": "Exige cartão ou meio de pagamento válido no cadastro" },
-        "renewal": { "level": "none", "text": "Não cobra automaticamente; trial encerra ao fim dos 90 dias ou do crédito" },
-        "identity": { "level": "possible", "text": "Verificação bancária pode ser exigida" },
-        "region": { "level": "ok", "text": "Brasil listado" },
-        "newUser": { "level": "required", "text": "Só para nunca pagantes de GCP/Maps/Firebase e nunca usuários do trial" }
+        "card": {
+          "level": "required",
+          "text": "Exige cartão ou meio de pagamento válido no cadastro"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Não cobra automaticamente; trial encerra ao fim dos 90 dias ou do crédito"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Verificação bancária pode ser exigida"
+        },
+        "region": {
+          "level": "ok",
+          "text": "Brasil listado"
+        },
+        "newUser": {
+          "level": "required",
+          "text": "Só para nunca pagantes de GCP/Maps/Firebase e nunca usuários do trial"
+        }
       },
       "brazil": "sim",
       "newUserOnly": true,
@@ -569,7 +1526,7 @@
       "score": 80,
       "gradeReason": "Servidor sempre grátis com recursos de verdade, inclusive em São Paulo, e crédito extra de trial. Fica em A porque exige cartão internacional (não pré-pago) e contas ociosas por 30+ dias podem ser suspensas.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -582,15 +1539,38 @@
       ],
       "officialUrl": "https://www.oracle.com/cloud/free/",
       "evidence": [
-        { "url": "https://www.oracle.com/cloud/free/", "note": "Página oficial do Free Tier: recursos Always Free e trial de US$ 300.", "checkedAt": "2026-12-27" },
-        { "url": "https://signup.oraclecloud.com/", "note": "Requisitos de cartão e cadastro.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://www.oracle.com/cloud/free/",
+          "note": "Página oficial do Free Tier: recursos Always Free e trial de US$ 300.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://signup.oraclecloud.com/",
+          "note": "Requisitos de cartão e cadastro.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "required", "text": "Cartão internacional obrigatório; não aceita pré-pago, virtual ou single-use" },
-        "renewal": { "level": "low", "text": "Após 30 dias continua no Always Free; upgrade PAYG só se você fizer" },
-        "identity": { "level": "possible", "text": "Validação de cartão e uma conta por pessoa" },
-        "region": { "level": "check", "text": "Regiões comerciais OCI (inclui São Paulo); contas ociosas por 30+ dias podem ser suspensas" },
-        "newUser": { "level": "required", "text": "Trial só para novas contas; Always Free limitado a 1 conta por pessoa" }
+        "card": {
+          "level": "required",
+          "text": "Cartão internacional obrigatório; não aceita pré-pago, virtual ou single-use"
+        },
+        "renewal": {
+          "level": "low",
+          "text": "Após 30 dias continua no Always Free; upgrade PAYG só se você fizer"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Validação de cartão e uma conta por pessoa"
+        },
+        "region": {
+          "level": "check",
+          "text": "Regiões comerciais OCI (inclui São Paulo); contas ociosas por 30+ dias podem ser suspensas"
+        },
+        "newUser": {
+          "level": "required",
+          "text": "Trial só para novas contas; Always Free limitado a 1 conta por pessoa"
+        }
       },
       "brazil": "sim",
       "newUserOnly": true,
@@ -611,7 +1591,7 @@
       "score": 80,
       "gradeReason": "Trial key automática, com modelos de chat, RAG e ferramentas, sem cartão mencionado. Fica em A porque a cota é modesta e a disponibilidade no Brasil não é detalhada.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -623,15 +1603,38 @@
       ],
       "officialUrl": "https://docs.cohere.com/v2/docs/rate-limits",
       "evidence": [
-        { "url": "https://docs.cohere.com/v2/docs/rate-limits", "note": "Limites oficiais do trial: 1.000 chamadas/mês e taxa por modelo.", "checkedAt": "2026-12-27" },
-        { "url": "https://docs.cohere.com/docs/going-live", "note": "Todo usuário registrado recebe trial key; upgrade para produção é opcional.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://docs.cohere.com/v2/docs/rate-limits",
+          "note": "Limites oficiais do trial: 1.000 chamadas/mês e taxa por modelo.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://docs.cohere.com/docs/going-live",
+          "note": "Todo usuário registrado recebe trial key; upgrade para produção é opcional.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão mencionado para o trial" },
-        "renewal": { "level": "none", "text": "Trial não vira plano pago sem você migrar" },
-        "identity": { "level": "none", "text": "Conta registrada" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não citada explicitamente" },
-        "newUser": { "level": "none", "text": "Disponível para contas novas" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão mencionado para o trial"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Trial não vira plano pago sem você migrar"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta registrada"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não citada explicitamente"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas novas"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -652,7 +1655,7 @@
       "score": 78,
       "gradeReason": "CI/CD útil em qualquer repositório, com cota mensal clara. Fica em A porque o excedente pode ser cobrado quando há cartão e não há disponibilidade regional detalhada.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -664,14 +1667,33 @@
       ],
       "officialUrl": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
       "evidence": [
-        { "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions", "note": "Doc oficial de billing do GitHub Actions: cota do GitHub Free e regras de excedente.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+          "note": "Doc oficial de billing do GitHub Actions: cota do GitHub Free e regras de excedente.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão o excedente é bloqueado, não cobrado" },
-        "renewal": { "level": "risk", "text": "Com cartão, excedente é cobrado" },
-        "identity": { "level": "none", "text": "Conta GitHub" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não citada" },
-        "newUser": { "level": "none", "text": "Qualquer conta GitHub Free" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão o excedente é bloqueado, não cobrado"
+        },
+        "renewal": {
+          "level": "risk",
+          "text": "Com cartão, excedente é cobrado"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta GitHub"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não citada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Qualquer conta GitHub Free"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -692,7 +1714,7 @@
       "score": 78,
       "gradeReason": "Contexto gigante e custo zero garantido no roteamento, sem cartão. Fica em A porque exige email verificado, os limites são indefinidos e é um provedor pequeno com região não declarada.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -705,15 +1727,38 @@
       ],
       "officialUrl": "https://numes.ai/models/deepseek/deepseek-v4.1-flash:free",
       "evidence": [
-        { "url": "https://numes.ai/models/deepseek/deepseek-v4.1-flash:free", "note": "Página oficial do modelo: preço zero, contexto, saída máxima e regra do :free.", "checkedAt": "2026-12-27" },
-        { "url": "https://numes.ai/docs/quickstart.md", "note": "Quickstart oficial: endpoint compatível com OpenAI e uso do :free.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://numes.ai/models/deepseek/deepseek-v4.1-flash:free",
+          "note": "Página oficial do modelo: preço zero, contexto, saída máxima e regra do :free.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://numes.ai/docs/quickstart.md",
+          "note": "Quickstart oficial: endpoint compatível com OpenAI e uso do :free.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão necessário para o endpoint :free" },
-        "renewal": { "level": "none", "text": "':free' nunca cai para rota paga" },
-        "identity": { "level": "possible", "text": "Email verificado" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não declarada" },
-        "newUser": { "level": "none", "text": "Disponível para contas verificadas" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão necessário para o endpoint :free"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "':free' nunca cai para rota paga"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Email verificado"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas verificadas"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -734,7 +1779,7 @@
       "score": 74,
       "gradeReason": "Cota diária alta e sem cartão. Fica em A porque os modelos são 'uncensored' (qualidade e conformidade variam) e o provedor é pequeno, sem região declarada.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -747,16 +1792,42 @@
       ],
       "officialUrl": "https://inferway.ai/docs",
       "evidence": [
-        { "url": "https://inferway.ai/docs", "note": "Docs oficiais: cadastro sem cartão/convite, base URL e criação de API key.", "checkedAt": "2026-12-27" },
-        { "url": "https://inferway.ai/models", "note": "Catálogo e modelos disponíveis, incluindo os dois Qwen uncensored.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://inferway.ai/docs",
+          "note": "Docs oficiais: cadastro sem cartão/convite, base URL e criação de API key.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://inferway.ai/models",
+          "note": "Catálogo e modelos disponíveis, incluindo os dois Qwen uncensored.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão de crédito" },
-        "renewal": { "level": "none", "text": "Sem cobrança automática no nível grátis" },
-        "identity": { "level": "none", "text": "Email" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não declarada" },
-        "newUser": { "level": "none", "text": "Disponível para contas novas" },
-        "data": { "level": "warn", "text": "Modelos com filtro reduzido ('uncensored') — avalie qualidade e política de uso" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão de crédito"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Sem cobrança automática no nível grátis"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Email"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas novas"
+        },
+        "data": {
+          "level": "warn",
+          "text": "Modelos com filtro reduzido ('uncensored') — avalie qualidade e política de uso"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -777,7 +1848,7 @@
       "score": 69,
       "gradeReason": "Crédito alto e VMs grátis por 12 meses, mas o Brasil só aceita cartão de crédito (hold de US$ 1) e o prazo do crédito é curto. Bom para testar Azure, não para quem quer zero cartão.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": false,
       "expiresAt": null,
       "validityAfterActivationDays": 30,
@@ -791,14 +1862,33 @@
       ],
       "officialUrl": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
       "evidence": [
-        { "url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account", "note": "Página oficial: US$ 200 por 30 dias, serviços grátis por 12 meses, requisitos de cartão e regras de fim do trial.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+          "note": "Página oficial: US$ 200 por 30 dias, serviços grátis por 12 meses, requisitos de cartão e regras de fim do trial.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "required", "text": "Cartão de crédito obrigatório no Brasil (hold temporário de US$ 1)" },
-        "renewal": { "level": "none", "text": "Não cobra se você não migrar para pay-as-you-go" },
-        "identity": { "level": "possible", "text": "Uma conta por novo cliente" },
-        "region": { "level": "ok", "text": "140 países, incluindo Brasil" },
-        "newUser": { "level": "required", "text": "Só para novos clientes Azure" }
+        "card": {
+          "level": "required",
+          "text": "Cartão de crédito obrigatório no Brasil (hold temporário de US$ 1)"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Não cobra se você não migrar para pay-as-you-go"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Uma conta por novo cliente"
+        },
+        "region": {
+          "level": "ok",
+          "text": "140 países, incluindo Brasil"
+        },
+        "newUser": {
+          "level": "required",
+          "text": "Só para novos clientes Azure"
+        }
       },
       "brazil": "sim",
       "newUserOnly": true,
@@ -819,7 +1909,7 @@
       "score": 68,
       "gradeReason": "Crédito recorrente e sem risco de overage, porém exige meio de pagamento válido no time e o valor mensal é baixo. O free tier cobre só um subconjunto de modelos.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -832,15 +1922,38 @@
       ],
       "officialUrl": "https://vercel.com/docs/ai-gateway/pricing",
       "evidence": [
-        { "url": "https://vercel.com/docs/ai-gateway/pricing", "note": "Página oficial de preços do AI Gateway: US$ 5/mês grátis, requisito de meio de pagamento e regra de 429.", "checkedAt": "2026-12-27" },
-        { "url": "https://vercel.com/kb/guide/startups-on-vercel-ai-gateway", "note": "Guia oficial complementar sobre o free tier e limites.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://vercel.com/docs/ai-gateway/pricing",
+          "note": "Página oficial de preços do AI Gateway: US$ 5/mês grátis, requisito de meio de pagamento e regra de 429.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://vercel.com/kb/guide/startups-on-vercel-ai-gateway",
+          "note": "Guia oficial complementar sobre o free tier e limites.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "required", "text": "Exige meio de pagamento válido no time" },
-        "renewal": { "level": "low", "text": "Excedente retorna 429; auto-reload é opcional e desligado por padrão" },
-        "identity": { "level": "none", "text": "Conta Vercel" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não citada explicitamente" },
-        "newUser": { "level": "none", "text": "Disponível para novos times" }
+        "card": {
+          "level": "required",
+          "text": "Exige meio de pagamento válido no time"
+        },
+        "renewal": {
+          "level": "low",
+          "text": "Excedente retorna 429; auto-reload é opcional e desligado por padrão"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta Vercel"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não citada explicitamente"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para novos times"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -861,7 +1974,7 @@
       "score": 68,
       "gradeReason": "Volume enorme e sem cartão, mas os tokens queimam após 7 dias sem uso, o provedor é pequeno, a região não é declarada e recargas só funcionam com cripto. Bom para teste, arriscado para depender.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": false,
       "expiresAt": null,
       "validityAfterActivationDays": 7,
@@ -876,17 +1989,47 @@
       ],
       "officialUrl": "https://inference.dahl.global/free",
       "evidence": [
-        { "url": "https://inference.dahl.global/free", "note": "Página oficial: 100M de tokens grátis e regras do pool.", "checkedAt": "2026-12-27" },
-        { "url": "https://inference.dahl.global/docs/tokens", "note": "Docs de tokens: alocação para API key e queima após 7 dias sem request em contas novas.", "checkedAt": "2026-12-27" },
-        { "url": "https://dahl.global/free", "note": "Página institucional da oferta free.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://inference.dahl.global/free",
+          "note": "Página oficial: 100M de tokens grátis e regras do pool.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://inference.dahl.global/docs/tokens",
+          "note": "Docs de tokens: alocação para API key e queima após 7 dias sem request em contas novas.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://dahl.global/free",
+          "note": "Página institucional da oferta free.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão mencionado" },
-        "renewal": { "level": "none", "text": "Sem top-up não há cobrança; top-ups só em cripto" },
-        "identity": { "level": "none", "text": "Cadastro com usuário e senha" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não declarada" },
-        "newUser": { "level": "none", "text": "Disponível para contas novas" },
-        "data": { "level": "unverified", "text": "Política de dados do provedor não conferida em detalhe" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão mencionado"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Sem top-up não há cobrança; top-ups só em cripto"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Cadastro com usuário e senha"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para contas novas"
+        },
+        "data": {
+          "level": "unverified",
+          "text": "Política de dados do provedor não conferida em detalhe"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -907,7 +2050,7 @@
       "score": 64,
       "gradeReason": "Crédito mensal relevante para GPU e serverless, mas exige meio de pagamento e tem cobrança automática de excedente — risco real de fatura surpresa se um job de GPU passar do limite.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -919,15 +2062,38 @@
       ],
       "officialUrl": "https://modal.com/pricing",
       "evidence": [
-        { "url": "https://modal.com/pricing", "note": "Página oficial: US$ 30/mês de crédito, 3 seats, 250 containers, 10 GPUs e 1 TiB de egress.", "checkedAt": "2026-12-27" },
-        { "url": "https://modal.com/docs/guide/billing", "note": "Guia de billing: excedente auto-cobrado no ciclo e incrementalmente.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://modal.com/pricing",
+          "note": "Página oficial: US$ 30/mês de crédito, 3 seats, 250 containers, 10 GPUs e 1 TiB de egress.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://modal.com/docs/guide/billing",
+          "note": "Guia de billing: excedente auto-cobrado no ciclo e incrementalmente.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "required", "text": "Exige meio de pagamento" },
-        "renewal": { "level": "risk", "text": "Excedente é auto-cobrado no fim do ciclo e incrementalmente ao passar dos thresholds" },
-        "identity": { "level": "none", "text": "Conta Modal" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não citada" },
-        "newUser": { "level": "none", "text": "Disponível para novos workspaces" }
+        "card": {
+          "level": "required",
+          "text": "Exige meio de pagamento"
+        },
+        "renewal": {
+          "level": "risk",
+          "text": "Excedente é auto-cobrado no fim do ciclo e incrementalmente ao passar dos thresholds"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta Modal"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não citada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para novos workspaces"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -948,7 +2114,7 @@
       "score": 62,
       "gradeReason": "Cota razoável para modelos asiáticos, mas a elegibilidade do Brasil e a exigência de cartão/identidade não estão claras, e o padrão muda para pay-as-you-go ao esgotar a cota — risco de cobrança se você não configurar o modo 'Free Quota Only'.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": false,
       "expiresAt": null,
       "validityAfterActivationDays": 90,
@@ -962,14 +2128,33 @@
       ],
       "officialUrl": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
       "evidence": [
-        { "url": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota", "note": "Documentação oficial da cota gratuita: região Singapura, cota por modelo, validade de 90 dias e transição para pay-as-you-go.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+          "note": "Documentação oficial da cota gratuita: região Singapura, cota por modelo, validade de 90 dias e transição para pay-as-you-go.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "unverified", "text": "Não ficou claro se exige cartão para a cota gratuita" },
-        "renewal": { "level": "risk", "text": "Ao esgotar a cota, muda automaticamente para pay-as-you-go (ative 'Free Quota Only' para evitar)" },
-        "identity": { "level": "possible", "text": "Uma conta por usuário (ID, telefone, email)" },
-        "region": { "level": "restricted", "text": "Cota grátis na região Singapura; elegibilidade do Brasil não confirmada" },
-        "newUser": { "level": "required", "text": "Só para novos usuários" }
+        "card": {
+          "level": "unverified",
+          "text": "Não ficou claro se exige cartão para a cota gratuita"
+        },
+        "renewal": {
+          "level": "risk",
+          "text": "Ao esgotar a cota, muda automaticamente para pay-as-you-go (ative 'Free Quota Only' para evitar)"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Uma conta por usuário (ID, telefone, email)"
+        },
+        "region": {
+          "level": "restricted",
+          "text": "Cota grátis na região Singapura; elegibilidade do Brasil não confirmada"
+        },
+        "newUser": {
+          "level": "required",
+          "text": "Só para novos usuários"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": true,
@@ -990,7 +2175,7 @@
       "score": 48,
       "gradeReason": "Crédito baixo, exige meio de pagamento verificado e expira em 30 dias. Serve só como teste pontual de inferência ultrarrápida; para uso grátis contínuo, as opções S/A são melhores.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": false,
       "expiresAt": null,
       "validityAfterActivationDays": 30,
@@ -1002,15 +2187,38 @@
       ],
       "officialUrl": "https://cerebras.ai/pricing",
       "evidence": [
-        { "url": "https://cerebras.ai/pricing", "note": "Página oficial: US$ 5 de crédito para novas contas e requisito de meio de pagamento.", "checkedAt": "2026-12-27" },
-        { "url": "https://inference-docs.cerebras.ai/support/rate-limits", "note": "Rate limits e regras de pausa do trial.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://cerebras.ai/pricing",
+          "note": "Página oficial: US$ 5 de crédito para novas contas e requisito de meio de pagamento.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://inference-docs.cerebras.ai/support/rate-limits",
+          "note": "Rate limits e regras de pausa do trial.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "required", "text": "Exige meio de pagamento verificado para ganhar os créditos" },
-        "renewal": { "level": "none", "text": "Não cobra nem inscreve em plano pago automaticamente" },
-        "identity": { "level": "none", "text": "Conta Cerebras" },
-        "region": { "level": "check", "text": "Disponibilidade no Brasil não citada" },
-        "newUser": { "level": "required", "text": "Crédito único para novas contas" }
+        "card": {
+          "level": "required",
+          "text": "Exige meio de pagamento verificado para ganhar os créditos"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Não cobra nem inscreve em plano pago automaticamente"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta Cerebras"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade no Brasil não citada"
+        },
+        "newUser": {
+          "level": "required",
+          "text": "Crédito único para novas contas"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": true,
@@ -1031,7 +2239,7 @@
       "score": 78,
       "gradeReason": "Sem cadastro, cartão ou chave e com 33 modelos disponíveis na API, inclusive gpt-oss-20b/120b e DeepSeek. Fica em A porque o limite anônimo é baixo (2 req/min por IP por modelo) e a documentação não declara disponibilidade por país.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -1044,9 +2252,21 @@
       ],
       "officialUrl": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-capabilities",
       "evidence": [
-        { "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-capabilities", "note": "Doc oficial: limite anônimo de 2 req/min por IP por modelo, payload e uso de dados.", "checkedAt": "2026-12-27" },
-        { "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started.md", "note": "Guia oficial: chaves de API exigem projeto Public Cloud com meio de pagamento.", "checkedAt": "2026-12-27" },
-        { "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-virtual-models.md", "note": "Doc oficial: base URL e exemplos de chamada anônima.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-capabilities",
+          "note": "Doc oficial: limite anônimo de 2 req/min por IP por modelo, payload e uso de dados.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started.md",
+          "note": "Guia oficial: chaves de API exigem projeto Public Cloud com meio de pagamento.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-virtual-models.md",
+          "note": "Doc oficial: base URL e exemplos de chamada anônima.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
         "card": {
@@ -1093,7 +2313,7 @@
       "score": 76,
       "gradeReason": "Sem conta, cartão nem cadastro e com teste real de chat OK a partir do Brasil. Fica em A porque há um único modelo pequeno, sem tools/imagens, cota global de 3.000 req/dia e pausas periódicas de até 1h.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -1107,8 +2327,16 @@
       ],
       "officialUrl": "https://api.tensornet.app",
       "evidence": [
-        { "url": "https://api.tensornet.app", "note": "Página oficial: modelo, limites, ausência de conta/cartão, pausas e retenção.", "checkedAt": "2026-12-27" },
-        { "url": "https://api.tensornet.app/limits", "note": "Endpoint oficial de limites: 6/min, 200/dia por pessoa, 3.000/dia no total, 24.000 caracteres, 1.024 tokens.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://api.tensornet.app",
+          "note": "Página oficial: modelo, limites, ausência de conta/cartão, pausas e retenção.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://api.tensornet.app/limits",
+          "note": "Endpoint oficial de limites: 6/min, 200/dia por pessoa, 3.000/dia no total, 24.000 caracteres, 1.024 tokens.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
         "card": {
@@ -1155,7 +2383,7 @@
       "score": 74,
       "gradeReason": "Crédito alto e sem cartão para começar, útil para rodar agentes. Fica em A porque a página não diz o prazo de validade dos créditos nem disponibilidade no Brasil, e o modelo pay-as-you-go pode cobrar após o fim do crédito.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": false,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -1168,7 +2396,11 @@
       ],
       "officialUrl": "https://www.daytona.io/pricing",
       "evidence": [
-        { "url": "https://www.daytona.io/pricing", "note": "Página oficial de preços: US$ 200 em compute, trial sem cartão, tarifas por segundo e preços de GPU.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://www.daytona.io/pricing",
+          "note": "Página oficial de preços: US$ 200 em compute, trial sem cartão, tarifas por segundo e preços de GPU.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
         "card": {
@@ -1215,7 +2447,7 @@
       "score": 76,
       "gradeReason": "GPU grátis real e sem cartão, boa para testar e usar Spaces. Fica em A porque a cota diária é curta (5 min), o uso é só via Spaces em Gradio, e para hospedar o próprio Space a conta precisa ter mais de 30 dias e email verificado.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": true,
       "expiresAt": null,
       "validityAfterActivationDays": null,
@@ -1228,7 +2460,11 @@
       ],
       "officialUrl": "https://huggingface.co/docs/hub/spaces-zerogpu",
       "evidence": [
-        { "url": "https://huggingface.co/docs/hub/spaces-zerogpu", "note": "Doc oficial: cotas diárias por tipo de conta, reset em 24h, requisitos para hospedar e créditos pré-pagos.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://huggingface.co/docs/hub/spaces-zerogpu",
+          "note": "Doc oficial: cotas diárias por tipo de conta, reset em 24h, requisitos para hospedar e créditos pré-pagos.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
         "card": {
@@ -1275,7 +2511,7 @@
       "score": 72,
       "gradeReason": "Crédito alto (~US$ 200) sem cartão e válido para GPU. Fica em A (baixo) porque os créditos expiram em 30 dias, os data centers são só Índia/EUA, a disponibilidade para contas brasileiras não é confirmada e após os créditos o uso passa a ser faturado mensalmente.",
       "status": "active",
-      "isNew": true,
+      "isNew": false,
       "permanent": false,
       "expiresAt": null,
       "validityAfterActivationDays": 30,
@@ -1289,7 +2525,11 @@
       ],
       "officialUrl": "https://acecloud.ai/faqs/",
       "evidence": [
-        { "url": "https://acecloud.ai/faqs/", "note": "FAQ oficial: ₹20.000 (~US$ 200) para novos usuários, válidos por 30 dias, sem cartão, data centers e faturamento mensal.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://acecloud.ai/faqs/",
+          "note": "FAQ oficial: ₹20.000 (~US$ 200) para novos usuários, válidos por 30 dias, sem cartão, data centers e faturamento mensal.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
         "card": {
@@ -1342,15 +2582,38 @@
       "conditions": [],
       "officialUrl": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
       "evidence": [
-        { "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals", "note": "Aviso oficial: uso individual do Gemini Code Assist e Gemini CLI encerrado em 18/06/2026.", "checkedAt": "2026-12-27" },
-        { "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli", "note": "Post oficial sobre a migração para o Antigravity CLI.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals",
+          "note": "Aviso oficial: uso individual do Gemini Code Assist e Gemini CLI encerrado em 18/06/2026.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli",
+          "note": "Post oficial sobre a migração para o Antigravity CLI.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão" },
-        "renewal": { "level": "none", "text": "Oferta encerrada" },
-        "identity": { "level": "none", "text": "Conta Google" },
-        "region": { "level": "check", "text": "Não se aplica" },
-        "newUser": { "level": "none", "text": "Não se aplica" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Oferta encerrada"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta Google"
+        },
+        "region": {
+          "level": "check",
+          "text": "Não se aplica"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Não se aplica"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -1380,14 +2643,33 @@
       "conditions": [],
       "officialUrl": "https://docs.github.com/billing/managing-billing-for-your-products/about-billing-for-github-models",
       "evidence": [
-        { "url": "https://docs.github.com/billing/managing-billing-for-your-products/about-billing-for-github-models", "note": "GitHub Models aposentado em 30/07/2026: playground, catálogo, inference API e BYOK indisponíveis.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://docs.github.com/billing/managing-billing-for-your-products/about-billing-for-github-models",
+          "note": "GitHub Models aposentado em 30/07/2026: playground, catálogo, inference API e BYOK indisponíveis.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão" },
-        "renewal": { "level": "none", "text": "Descontinuado" },
-        "identity": { "level": "none", "text": "Conta GitHub" },
-        "region": { "level": "check", "text": "Não se aplica" },
-        "newUser": { "level": "none", "text": "Não se aplica" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Descontinuado"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta GitHub"
+        },
+        "region": {
+          "level": "check",
+          "text": "Não se aplica"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Não se aplica"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -1417,15 +2699,38 @@
       "conditions": [],
       "officialUrl": "https://asari.ai/pricing",
       "evidence": [
-        { "url": "https://docs.asari.ai/platform/billing", "note": "Docs de billing: novas organizações começam com US$ 0 e precisam adicionar crédito (mínimo de US$ 10) antes da primeira requisição.", "checkedAt": "2026-12-27" },
-        { "url": "https://x.com/AsariAILabs/status/2130399512753840360", "note": "Post original da promoção de US$ 100 para os primeiros 100 signups (08/12/2026), posteriormente reduzida para US$ 20.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://docs.asari.ai/platform/billing",
+          "note": "Docs de billing: novas organizações começam com US$ 0 e precisam adicionar crédito (mínimo de US$ 10) antes da primeira requisição.",
+          "checkedAt": "2026-12-27"
+        },
+        {
+          "url": "https://x.com/AsariAILabs/status/2130399512753840360",
+          "note": "Post original da promoção de US$ 100 para os primeiros 100 signups (08/12/2026), posteriormente reduzida para US$ 20.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão na promoção original" },
-        "renewal": { "level": "none", "text": "Oferta encerrada" },
-        "identity": { "level": "none", "text": "Conta Asari" },
-        "region": { "level": "check", "text": "Não se aplica" },
-        "newUser": { "level": "none", "text": "Não se aplica" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão na promoção original"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Oferta encerrada"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta Asari"
+        },
+        "region": {
+          "level": "check",
+          "text": "Não se aplica"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Não se aplica"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
@@ -1455,14 +2760,33 @@
       "conditions": [],
       "officialUrl": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
       "evidence": [
-        { "url": "https://docs.mistral.ai/admin/billing-usage/usage-limits", "note": "Doc oficial: modo Free tem limite mensal para Vibe/Studio, mas não inclui uso de API; API key retorna HTTP 402 code 2314.", "checkedAt": "2026-12-27" }
+        {
+          "url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+          "note": "Doc oficial: modo Free tem limite mensal para Vibe/Studio, mas não inclui uso de API; API key retorna HTTP 402 code 2314.",
+          "checkedAt": "2026-12-27"
+        }
       ],
       "alerts": {
-        "card": { "level": "none", "text": "Sem cartão" },
-        "renewal": { "level": "none", "text": "Oferta inexistente" },
-        "identity": { "level": "none", "text": "Conta Mistral" },
-        "region": { "level": "check", "text": "Não se aplica" },
-        "newUser": { "level": "none", "text": "Não se aplica" }
+        "card": {
+          "level": "none",
+          "text": "Sem cartão"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Oferta inexistente"
+        },
+        "identity": {
+          "level": "none",
+          "text": "Conta Mistral"
+        },
+        "region": {
+          "level": "check",
+          "text": "Não se aplica"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Não se aplica"
+        }
       },
       "brazil": "nao_verificado",
       "newUserOnly": false,
