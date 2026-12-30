@@ -1,6 +1,28 @@
 {
-  "updatedAt": "2026-12-30T15:10:00.000Z",
+  "updatedAt": "2026-12-30T17:38:12.254Z",
   "runs": [
+    {
+      "runNumber": 7,
+      "patrolNumber": 5,
+      "date": "2026-12-30",
+      "status": "completed",
+      "trigger": "scheduled",
+      "commit": "d0a6d42",
+      "summary": "Patrulha 5 (ciclo 12h–17h59 BRT): 5 ofertas de IA/LLM grátis confirmadas em fonte oficial e publicadas no catálogo (Kilo Gateway, Plugsky, nabh.cloud, 100milionseek e Tencent Cloud TokenHub). O 9router não foi alterado.",
+      "found": [
+        { "benefitId": "kilo-gateway-free", "name": "Kilo Gateway — modelos grátis com acesso anônimo", "provider": "Kilo (Kilo Gateway)", "grade": "A", "score": 78, "officialUrl": "https://kilo.ai/docs/gateway/usage-and-billing" },
+        { "benefitId": "plugsky-free", "name": "Plugsky — API grátis com plugsky-micro e plugsky-lite", "provider": "Plugsky", "grade": "B", "score": 64, "officialUrl": "https://plugsky.com/free-api-key" },
+        { "benefitId": "nabh-cloud-free", "name": "nabh.cloud — 50 créditos grátis por mês (GPT OSS 20B)", "provider": "nabh.cloud", "grade": "B", "score": 59, "officialUrl": "https://nabh.cloud/free-llm-api-india" },
+        { "benefitId": "100milionseek-free", "name": "100milionseek — 100M tokens grátis de DeepSeek V4.1 Flash", "provider": "100milionseek", "grade": "B", "score": 62, "officialUrl": "https://100milionseek.top/docs" },
+        { "benefitId": "tencent-tokenhub-trial", "name": "Tencent Cloud TokenHub — 1M tokens grátis por modelo de linguagem", "provider": "Tencent Cloud (TokenHub)", "grade": "B", "score": 56, "officialUrl": "https://www.tencentcloud.com/document/product/1300/80423" }
+      ],
+      "discarded": [
+        "MegaSeek — inscrições fechadas no momento (\"New sign-ups closed right now\")",
+        "模型港, A6API, 鱼鱼 API, YQI AI, BosAgent, XLLM, 茉莉 API, LLMlux, LinkAGI e 商汤小浣熊 — relays/promos de fóruns sem confirmação em fonte oficial ou com exigências de QQ/grupo/resposta manual",
+        "Fudan — 100M tokens semanais restritos a alunos e funcionários da universidade",
+        "NVIDIA nemotron-3.5-super-vl — já coberto pelo cartão nvidia-nim existente"
+      ]
+    },
     {
       "runNumber": 6,
       "patrolNumber": 4,
