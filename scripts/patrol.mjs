@@ -117,6 +117,40 @@ function validateCatalog(catalog, profile) {
   return errors;
 }
 
+function validateRuns(data, catalog) {
+  const errors = [];
+  const list = data?.runs;
+  if (!Array.isArray(list)) return ["runs.json: runs deve ser um array"];
+  const ids = new Set((catalog?.benefits || []).map((b) => b.id));
+  const seenRuns = new Set();
+  for (const [i, r] of list.entries()) {
+    const at = `runs[${i}]${r?.runNumber != null ? ` (#${r.runNumber})` : ""}`;
+    if (!r || typeof r !== "object") { errors.push(`${at}: item inválido`); continue; }
+    if (!Number.isInteger(r.runNumber) || r.runNumber < 1) errors.push(`${at}: runNumber inválido`);
+    else if (seenRuns.has(r.runNumber)) errors.push(`${at}: runNumber duplicado`);
+    else seenRuns.add(r.runNumber);
+    if (r.patrolNumber != null && (!Number.isInteger(r.patrolNumber) || r.patrolNumber < 1)) errors.push(`${at}: patrolNumber inválido`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date || "")) errors.push(`${at}: date inválida`);
+    if (typeof r.summary !== "string" || !r.summary.trim()) errors.push(`${at}: summary ausente`);
+    if (r.commit != null && !/^[0-9a-f]{7,40}$/.test(r.commit)) errors.push(`${at}: commit inválido`);
+    if (typeof r.status !== "string" || !["completed", "failed"].includes(r.status)) errors.push(`${at}: status inválido`);
+    if (!Array.isArray(r.found)) errors.push(`${at}: found deve ser um array`);
+    for (const [j, f] of (r.found || []).entries()) {
+      const fat = `${at}.found[${j}]`;
+      if (!f || typeof f !== "object") { errors.push(`${fat}: item inválido`); continue; }
+      if (typeof f.name !== "string" || !f.name.trim()) errors.push(`${fat}: name ausente`);
+      if (typeof f.provider !== "string" || !f.provider.trim()) errors.push(`${fat}: provider ausente`);
+      if (!["S", "A", "B", "C"].includes(f.grade)) errors.push(`${fat}: grade inválido`);
+      if (typeof f.score !== "number" || f.score < 0 || f.score > 100) errors.push(`${fat}: score inválido`);
+      else if (GRADE_BAND(f.score) !== f.grade) errors.push(`${fat}: grade não confere com score`);
+      if (typeof f.benefitId !== "string" || !ids.has(f.benefitId)) errors.push(`${fat}: benefitId inexistente`);
+      if (f.officialUrl != null && !isHttpUrl(f.officialUrl)) errors.push(`${fat}: officialUrl inválida`);
+    }
+    if (!Array.isArray(r.discarded) || r.discarded.some((d) => typeof d !== "string" || !d.trim())) errors.push(`${at}: discarded deve ser lista de textos`);
+  }
+  return errors;
+}
+
 function archiveExpired(benefits) {
   const changed = [];
   for (const b of benefits) {
@@ -223,6 +257,8 @@ if (!Array.isArray(state.seenS)) state.seenS = [];
 if (!state.sent || typeof state.sent !== "object") state.sent = {};
 
 const errors = validateCatalog(catalog, profile);
+const runsPath = join(root, "data", "runs.json");
+if (existsSync(runsPath)) errors.push(...validateRuns(readJson(runsPath, null), catalog));
 if (errors.length) {
   if (QUIET) console.log(JSON.stringify({ ok: false, errors }));
   for (const e of errors) console.error(`patrol: ${e}`);

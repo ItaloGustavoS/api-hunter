@@ -11,7 +11,7 @@ python -m http.server 8765 --bind 127.0.0.1
 # abra http://127.0.0.1:8765
 ```
 
-O site é estático (sem build, sem dependências). `app.js` busca `data/benefits.json` e `data/profile.json`, então precisa de HTTP (`file://` não funciona).
+O site é estático (sem build, sem dependências). `app.js` busca `data/benefits.json`, `data/profile.json` e `data/runs.json`, então precisa de HTTP (`file://` não funciona).
 
 ## Verificação e patrulha
 
@@ -56,6 +56,10 @@ Cron do OpenCode: `0 9,15,21 * * *` (`America/Sao_Paulo`). A cada rodada, uma a�
 ## Dados do card
 
 Cada item de `data/benefits.json` traz benefício exato, valor (ou `"Não verificado"`), nota + motivo, condições, link oficial, evidências com data de conferência, prazos, e alertas estruturados de cartão, renovação, identidade, região, usuário novo e dados. Faixas: **S ≥ 85**, **A 70–84**, **B 55–69**, **C < 55**.
+
+## Runs do Pingu
+
+`data/runs.json` guarda o histórico das execuções da automação (mais recente primeiro) exibido na seção **Runs** do site: número da run, patrulha, data, status, resumo, ofertas encontradas (com `benefitId`, nota, score e fonte) e descartados/não confirmados. Cada rodada concluída acrescenta sua própria entrada; rodadas falhas entram só com resumo/erro. O `patrol.mjs` valida o arquivo quando existe.
 
 ## Privacidade e limites
 

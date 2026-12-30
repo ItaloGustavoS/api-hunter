@@ -4,6 +4,7 @@ const DAY = 86400000;
 const CATEGORY_LABEL = { ia: "IA & APIs", nuvem: "Nuvem & Infra", dev: "Dev & Ferramentas", gpu: "GPU & Dados" };
 const TABS = [
   { id: "hoje", label: "Hoje", note: "O que entrou na patrulha mais recente." },
+  { id: "runs", label: "Runs", note: "Histórico das execuções do Pingu e o que cada uma encontrou." },
   { id: "s", label: "Destaques S", note: "Nota S (85+): melhor valor real após condições e riscos." },
   { id: "expiring", label: "Expirando em breve", note: "Ofertas com data marcada ou janela curta que começa a contar quando você ativa." },
   { id: "permanent", label: "Grátis permanente", note: "Cotas recorrentes ou camadas gratuitas sem prazo fixo publicado." },
@@ -14,7 +15,7 @@ const TABS = [
 const ARCHIVE_LABEL = { expirado: "Expirado", encerrado: "Encerrado", descontinuado: "Descontinuado", boato: "Boato descartado" };
 const ALERT_LABEL = { card: "Cartão", renewal: "Renovação", identity: "Identidade", region: "Região", newUser: "Usuário novo", data: "Dados" };
 
-const state = { meta: null, items: [], profile: { knownAccounts: [] }, tab: "hoje", query: "", category: "all", noCard: false, favorites: new Set(), activated: {}, detailMode: null, detailId: null };
+const state = { meta: null, items: [], runs: [], profile: { knownAccounts: [] }, tab: "hoje", query: "", category: "all", noCard: false, favorites: new Set(), activated: {}, detailMode: null, detailId: null };
 const $ = (sel, root = document) => root.querySelector(sel);
 
 function el(tag, attrs = {}, ...children) {
@@ -196,12 +197,13 @@ function updateTabs() {
     const selected = tab.id === state.tab;
     btn.setAttribute("aria-selected", String(selected));
     btn.tabIndex = selected ? 0 : -1;
-    btn.querySelector(".count").textContent = fmtNum(tabCandidates(tab.id).length);
+    btn.querySelector(".count").textContent = fmtNum(tab.id === "runs" ? state.runs.length : tabCandidates(tab.id).length);
   });
   const current = TABS.find((t) => t.id === state.tab) || TABS[0];
   const note = $("#tab-note");
   note.textContent = current.note;
   note.hidden = !current.note;
+  $(".controls").hidden = state.tab === "runs";
   $("#nocard-wrap").hidden = state.tab === "claimed" || state.tab === "archived";
   $("#category").closest(".select-wrap").hidden = state.tab === "claimed";
 }
@@ -309,6 +311,57 @@ function buildCard(item) {
   return card;
 }
 
+function buildRunCard(run) {
+  const ok = run.status === "completed";
+  const kicker = [
+    `Run #${run.runNumber}`,
+    run.patrolNumber ? `Patrulha #${run.patrolNumber}` : null,
+    run.trigger === "scheduled" ? "agendada" : "manual",
+    run.commit ? `commit ${run.commit}` : null
+  ].filter(Boolean).join(" · ");
+  const card = el("article", { class: `card run-card${ok ? "" : " is-failed"}`, dataset: { run: String(run.runNumber) } },
+    el("div", { class: "run-head" },
+      el("div", {},
+        el("p", { class: "run-kicker" }, kicker),
+        el("h3", {}, fmtDate(run.date))
+      ),
+      el("span", { class: "run-status", dataset: { status: run.status } }, ok ? "concluída" : "falhou")
+    ),
+    el("p", { class: "run-summary" }, run.summary)
+  );
+  if (run.error) card.append(el("p", { class: "run-error" }, run.error));
+
+  const found = Array.isArray(run.found) ? run.found : [];
+  if (found.length) {
+    const ul = el("ul", { class: "run-found", "aria-label": "Ofertas encontradas nesta run" });
+    found.forEach((f) => {
+      const li = el("li", {},
+        gradeBadge(f.grade),
+        el("div", { class: "run-found-body" },
+          el("strong", {}, f.name),
+          el("span", {}, `${f.provider} · ${f.score}/100`)
+        )
+      );
+      if (state.items.some((i) => i.id === f.benefitId)) {
+        li.append(el("button", { type: "button", class: "card-open", dataset: { action: "open", id: f.benefitId }, "aria-label": `Ver detalhes de ${f.name}` }, "Detalhes"));
+      } else if (f.officialUrl) {
+        li.append(el("a", { class: "run-source", href: f.officialUrl, target: "_blank", rel: "noopener noreferrer" }, "Fonte ↗"));
+      }
+      ul.append(li);
+    });
+    card.append(el("p", { class: "run-label" }, `${found.length} oferta${found.length === 1 ? "" : "s"} encontrada${found.length === 1 ? "" : "s"}`), ul);
+  }
+
+  const discarded = Array.isArray(run.discarded) ? run.discarded : [];
+  if (discarded.length) {
+    card.append(el("details", { class: "run-discarded" },
+      el("summary", {}, `Descartados ou não confirmados (${discarded.length})`),
+      el("ul", {}, discarded.map((d) => el("li", {}, d)))
+    ));
+  }
+  return card;
+}
+
 function renderGrid() {
   updateStats();
   updateTabs();
@@ -317,6 +370,19 @@ function renderGrid() {
   const list = sortItems(filteredCandidates(state.tab), state.tab);
   grid.replaceChildren();
   empty.hidden = true;
+
+  if (state.tab === "runs") {
+    grid.classList.remove("has-panel");
+    if (!state.runs.length) {
+      empty.replaceChildren(el("strong", {}, "Nenhuma run registrada ainda"), el("p", {}, "O histórico aparece aqui depois da primeira execução do Pingu."));
+      empty.hidden = false;
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    state.runs.forEach((run) => frag.append(buildRunCard(run)));
+    grid.append(frag);
+    return;
+  }
 
   if (state.tab === "claimed") grid.append(buildAccountsPanel());
 
@@ -572,9 +638,10 @@ async function init() {
   state.activated = loadActivated();
   wireEvents();
   try {
-    const [benefitsRes, profileRes] = await Promise.all([
+    const [benefitsRes, profileRes, runsRes] = await Promise.all([
       fetch("data/benefits.json", { cache: "no-cache" }),
-      fetch("data/profile.json", { cache: "no-cache" })
+      fetch("data/profile.json", { cache: "no-cache" }),
+      fetch("data/runs.json", { cache: "no-cache" }).catch(() => null)
     ]);
     if (!benefitsRes.ok) throw new Error(`benefits.json: HTTP ${benefitsRes.status}`);
     const data = await benefitsRes.json();
@@ -584,6 +651,10 @@ async function init() {
     if (profileRes.ok) {
       const profile = await profileRes.json();
       if (profile && typeof profile === "object") state.profile = { ...state.profile, ...profile };
+    }
+    if (runsRes?.ok) {
+      const runs = await runsRes.json();
+      if (Array.isArray(runs?.runs)) state.runs = runs.runs;
     }
     const fromHash = location.hash.slice(1);
     state.tab = TABS.some((t) => t.id === fromHash) ? fromHash : "hoje";

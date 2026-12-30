@@ -1,0 +1,105 @@
+{
+  "updatedAt": "2026-12-30T15:10:00.000Z",
+  "runs": [
+    {
+      "runNumber": 6,
+      "patrolNumber": 4,
+      "date": "2026-12-30",
+      "status": "completed",
+      "trigger": "manual",
+      "commit": "3788fee",
+      "summary": "Patrulha 4 (ciclo 12h–17h59 BRT): 9 ofertas de IA/LLM grátis confirmadas em fonte oficial e publicadas no catálogo. O 9router não foi alterado.",
+      "found": [
+        { "benefitId": "zai-free", "name": "Z.ai — GLM Flash grátis (Zhipu AI)", "provider": "Z.ai (Zhipu AI)", "grade": "A", "score": 72, "officialUrl": "https://docs.z.ai/guides/overview/pricing" },
+        { "benefitId": "bazaarlink-free", "name": "BazaarLink — 5 modelos grátis (API OpenAI-compatible)", "provider": "BazaarLink", "grade": "A", "score": 77, "officialUrl": "https://bazaarlink.ai/free" },
+        { "benefitId": "clod-free", "name": "CLōD — modelos de texto grátis todo dia", "provider": "CLōD (clod.io)", "grade": "B", "score": 68, "officialUrl": "https://clod.io/free-cheap-ai" },
+        { "benefitId": "freeai-free", "name": "Free.ai — 30 mil tokens/dia na API", "provider": "Free.ai", "grade": "B", "score": 67, "officialUrl": "https://free.ai/api/" },
+        { "benefitId": "amd-token-factory", "name": "AMD Token Factory — API grátis no site chinês da Radeon Cloud", "provider": "AMD (Radeon Cloud China)", "grade": "B", "score": 62, "officialUrl": "https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/" },
+        { "benefitId": "modelscope-free", "name": "ModelScope — API-Inference grátis com 魔粒 (Magicubes)", "provider": "ModelScope (魔搭 / Alibaba)", "grade": "B", "score": 58, "officialUrl": "https://modelscope.cn/docs/model-service/API-Inference/limits.md?lang=zh" },
+        { "benefitId": "dtmaas-free", "name": "DTMaaS (Ant Digital) — 1.000 créditos grátis para novos clientes", "provider": "DTMaaS (蚂蚁数科 / Ant Digital)", "grade": "B", "score": 56, "officialUrl": "https://maas.antdigital.com/" },
+        { "benefitId": "freeinference-free", "name": "FreeInference — API grátis para pesquisa (Harvard MadSys Lab)", "provider": "FreeInference (Harvard SEAS MadSys Lab)", "grade": "A", "score": 70, "officialUrl": "https://freeinference.org/" },
+        { "benefitId": "anubis-router-free", "name": "Anubis Router — 12 modelos grátis com cota diária", "provider": "Anubis Router", "grade": "A", "score": 74, "officialUrl": "https://anubisrouter.com/articles/free-ai-api-models" }
+      ],
+      "discarded": [
+        "SambaNova Cloud — documentação oficial exige pagamento/créditos, sem free tier confirmado",
+        "Runcrate — free tier não confirmado em página oficial",
+        "Leads de fóruns/relays chineses (A6API, YQI AI, Adaption Labs, Cloady, Capy etc.) — sem confirmação em fonte oficial"
+      ]
+    },
+    {
+      "runNumber": 5,
+      "patrolNumber": null,
+      "date": "2026-12-30",
+      "status": "failed",
+      "trigger": "scheduled",
+      "summary": "Execução agendada das 08:30 BRT falhou ao iniciar; refeita manualmente como run 6.",
+      "error": "Orca can't run this agent in a chat here.",
+      "found": [],
+      "discarded": []
+    },
+    {
+      "runNumber": 4,
+      "patrolNumber": 3,
+      "date": "2026-12-28",
+      "status": "completed",
+      "trigger": "manual",
+      "commit": "35f914e",
+      "summary": "Patrulha 3: 8 ofertas de IA/LLM grátis confirmadas em fonte oficial e publicadas no catálogo. O 9router não foi alterado.",
+      "found": [
+        { "benefitId": "orcarouter-free", "name": "OrcaRouter — DeepSeek V4.1 Flash e GLM-5.3 Flash :free", "provider": "OrcaRouter", "grade": "A", "score": 72, "officialUrl": "https://orcarouter.ai/models/deepseek/deepseek-v4.1-flash-1214-free" },
+        { "benefitId": "tokenharbor-free", "name": "Token Harbor — DeepSeek V4.1 Flash e MiMo V2.6 Flash :free", "provider": "Token Harbor", "grade": "A", "score": 74, "officialUrl": "https://tokenharbor.ai/pricing" },
+        { "benefitId": "uncensoredlabs-free", "name": "UncensoredLabs — modelos Abliterated :free", "provider": "UncensoredLabs", "grade": "B", "score": 60, "officialUrl": "https://uncensoredlabs.dev/pricing" },
+        { "benefitId": "sybil-free", "name": "Sybil — todos os modelos abertos grátis até 1º/01/2027", "provider": "Sybil", "grade": "A", "score": 82, "officialUrl": "https://hub.sybil.com/pricing" },
+        { "benefitId": "munito-free", "name": "Munito AI — free tier com telefone verificado", "provider": "Munito AI", "grade": "A", "score": 75, "officialUrl": "https://docs.munito.ai/rate-limits" },
+        { "benefitId": "opencode-zen-free", "name": "OpenCode Zen — 11 modelos grátis dentro do OpenCode", "provider": "OpenCode Zen", "grade": "B", "score": 60, "officialUrl": "https://opencode.ai/docs/zen" },
+        { "benefitId": "kado-free", "name": "Kado — API grátis financiada por anúncios", "provider": "Kado", "grade": "B", "score": 67, "officialUrl": "https://kado.so/free-llm-api" },
+        { "benefitId": "apisfreellm-free", "name": "APIsFreeLLM — modelo free-ai sem cadastro", "provider": "APIsFreeLLM", "grade": "C", "score": 52, "officialUrl": "https://apisfreellm.com" }
+      ],
+      "discarded": [
+        "Pirouter — evento grátis oficialmente encerrado",
+        "Vela AI — tier grátis não confirmado no site oficial",
+        "Infron — exige saldo",
+        "1AnyAPI, One AI API Key, Inferbase, dots.ai, CLōD, CheapLLM e Agnes AI — não confirmados em página oficial"
+      ]
+    },
+    {
+      "runNumber": 3,
+      "patrolNumber": 2,
+      "date": "2026-12-27",
+      "status": "completed",
+      "trigger": "manual",
+      "commit": "88bc817",
+      "summary": "Patrulha 2 (formato antigo, antes do foco só em IA/LLM): 5 ofertas confirmadas em fonte oficial e publicadas no catálogo. Esta rodada também adicionou OVHcloud e TensorNet ao 9router.",
+      "found": [
+        { "benefitId": "ovhcloud-ai-endpoints", "name": "OVHcloud AI Endpoints — acesso anônimo", "provider": "OVHcloud", "grade": "A", "score": 78, "officialUrl": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-capabilities" },
+        { "benefitId": "tensornet-free", "name": "TensorNet Free — Qwen3 14B", "provider": "TensorNet", "grade": "A", "score": 76, "officialUrl": "https://api.tensornet.app" },
+        { "benefitId": "hf-zerogpu", "name": "Hugging Face Spaces ZeroGPU", "provider": "Hugging Face", "grade": "A", "score": 76, "officialUrl": "https://huggingface.co/docs/hub/spaces-zerogpu" },
+        { "benefitId": "daytona-free-credits", "name": "Daytona — US$ 200 em compute grátis", "provider": "Daytona", "grade": "A", "score": 74, "officialUrl": "https://www.daytona.io/pricing" },
+        { "benefitId": "acecloud-free-credits", "name": "AceCloud — ₹20.000 em créditos grátis", "provider": "AceCloud", "grade": "A", "score": 72, "officialUrl": "https://acecloud.ai/faqs/" }
+      ],
+      "discarded": []
+    },
+    {
+      "runNumber": 2,
+      "patrolNumber": null,
+      "date": "2026-12-27",
+      "status": "failed",
+      "trigger": "manual",
+      "summary": "Falhou durante a execução: limite 429 transitório do provedor no combo free do modelo.",
+      "error": "The bot's turn ended without finishing (failure).",
+      "found": [],
+      "discarded": []
+    },
+    {
+      "runNumber": 1,
+      "patrolNumber": null,
+      "date": "2026-12-27",
+      "status": "failed",
+      "trigger": "manual",
+      "summary": "Falhou ao iniciar: o modelo configurado não existia.",
+      "error": "Modelo não encontrado: opencode/subq-savant-1.4-free.",
+      "found": [],
+      "discarded": []
+    }
+  ]
+}

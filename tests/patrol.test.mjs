@@ -14,6 +14,7 @@ function makeFixture() {
   mkdirSync(join(dir, "data"), { recursive: true });
   cpSync(join(ROOT, "data", "benefits.json"), join(dir, "data", "benefits.json"));
   cpSync(join(ROOT, "data", "profile.json"), join(dir, "data", "profile.json"));
+  cpSync(join(ROOT, "data", "runs.json"), join(dir, "data", "runs.json"));
   return dir;
 }
 
@@ -93,4 +94,18 @@ test("avisa 24h antes, arquiva ao vencer e aceita leads sem duplicar", () => {
 
   const again = run(dir, ["--leads-b64", b64], "2026-12-28T01:00:00.000Z");
   assert.equal(again.leadsAdded, 0);
+});
+
+test("valida histórico de runs e rejeita run duplicada ou oferta inexistente", () => {
+  const dir = makeFixture();
+  assert.equal(run(dir, ["--dry-run"], "2026-12-30T15:00:00.000Z").ok, true);
+
+  edit(dir, "runs.json", (r) => { r.runs[0].found[0].benefitId = "nao-existe"; });
+  assert.throws(() => run(dir, ["--dry-run"], "2026-12-30T15:00:00.000Z"), /benefitId inexistente/);
+
+  edit(dir, "runs.json", (r) => {
+    r.runs[0].found[0].benefitId = "zai-free";
+    r.runs[1].runNumber = r.runs[0].runNumber;
+  });
+  assert.throws(() => run(dir, ["--dry-run"], "2026-12-30T15:00:00.000Z"), /runNumber duplicado/);
 });
