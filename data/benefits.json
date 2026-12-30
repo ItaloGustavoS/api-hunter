@@ -3,7 +3,7 @@
     "brand": "HUNTER",
     "title": "Central de Benefícios Gratuitos",
     "country": "Brasil",
-    "patrolNumber": 4,
+    "patrolNumber": 5,
     "patrolAt": "2026-12-30",
     "nextPatrol": "3x ao dia (09h, 15h, 21h — horário de Brasília)",
     "rubric": "Nota pelo valor real após condições e riscos, não pelo marketing. S ≥ 85 · A 70–84 · B 55–69 · C < 55.",
@@ -3407,6 +3407,390 @@
       "newUserOnly": false,
       "billingRisk": "none",
       "discoveredVia": "Busca por sites oficiais (EN)",
+      "addedAt": "2026-12-30",
+      "lastCheckedAt": "2026-12-30"
+    },
+    {
+      "id": "kilo-gateway-free",
+      "name": "Kilo Gateway — modelos grátis com acesso anônimo",
+      "provider": "Kilo (Kilo Gateway)",
+      "category": "ia",
+      "benefit": "Gateway OpenAI-compatible com 11 modelos gratuitos (US$ 0 por token, incluindo o roteador Auto Free) e acesso anônimo sem conta ou cartão; modelos grátis compartilham uma cota por conta (logado) ou por IP (anônimo).",
+      "value": "11 modelos grátis · acesso anônimo · US$ 0/token",
+      "valueNote": "Catálogo ao vivo de 30/12/2026 lista 482 modelos; 11 têm preço US$ 0. Docs oficiais indexados (13–16/12/2026) citavam 200 req/h por IP anônimo; a página atual de uso não publica o número. Modelos grátis podem mudar.",
+      "grade": "A",
+      "score": 78,
+      "gradeReason": "Muitos modelos grátis (incluindo contextos de 1M), endpoint OpenAI-compatible e acesso anônimo sem cartão. Perde pontos porque a cota numérica atual não está publicada, os modelos grátis mudam e parte das rotas registra prompts para melhorar serviços.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Base URL OpenAI-compatible: https://ai-gateway.kilo.ai/api/v1.",
+        "Modelos grátis no catálogo ao vivo de 30/12/2026: kilo-auto/free (Auto Free), upstage/solar-mini-4-5-free, prime-intellect/intellect-4:free, ~recursive/flint-latest:free, recursive/flint-v1.1:free, scaledown/toolcall:free, liquid/lfm-3-1.7b:free, particle-ai/particle-1:free, nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3.5-lightning:free e nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free.",
+        "Modelos :free custam US$ 0 (uso monitorado, não cobrado). Acesso anônimo é permitido apenas para modelos grátis; com conta, use API key do Kilo.",
+        "Cota grátis compartilhada entre modelos: por conta quando logado, por IP quando anônimo. Excedente retorna HTTP 429 rate_limit_exceeded com x-should-retry: false. Docs oficiais indexados (13–16/12/2026) citavam 200 requisições/hora por IP anônimo; a página atual não publica o número (Não verificado para o valor vigente).",
+        "Cartão não é exigido no acesso anônimo; top-up automático é opcional e só existe se configurado. Guardrails de organização (Enkrypt) exigem saldo positivo mesmo para modelos grátis.",
+        "Dados: Auto Free e alguns modelos grátis podem rotear para provedores que registram prompts/saídas e usam para melhorar serviços; endpoints NVIDIA são trial e registrados. Não envie dados pessoais ou confidenciais.",
+        "Telefone, região/Brasil e limites numéricos atuais não são declarados oficialmente (Não verificado)."
+      ],
+      "officialUrl": "https://kilo.ai/docs/gateway/usage-and-billing",
+      "evidence": [
+        {
+          "url": "https://kilo.ai/docs/gateway/usage-and-billing",
+          "note": "Docs oficiais (30/12/2026): modelos :free custam US$ 0 (uso monitorado, não cobrado); cota grátis compartilhada por conta (logado) ou IP (anônimo); 429 rate_limit_exceeded com x-should-retry: false; guardrails de organização exigem saldo positivo.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://kilo.ai/docs/gateway/authentication",
+          "note": "Docs oficiais (30/12/2026): acesso anônimo permitido apenas para modelos grátis; base URL https://ai-gateway.kilo.ai/api/v1; API key para uso autenticado.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://kilo.ai/docs/getting-started/using-kilo-for-free",
+          "note": "Docs oficiais (30/12/2026): Auto Free (kilo-auto/free) e modelos grátis; aviso de que Auto Free e endpoints NVIDIA podem registrar prompts/saídas e usá-los para melhorar serviços.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://kilo.ai/docs/getting-started/rate-limits-and-costs",
+          "note": "Docs oficiais (30/12/2026): Auto Free sem necessidade de créditos; modelos grátis contam em cota compartilhada por conta logada ou por IP anônimo.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://ai-gateway.kilo.ai/api/v1/models",
+          "note": "Catálogo oficial ao vivo (30/12/2026): 482 modelos, 11 com preço US$ 0; IDs grátis listados acima, com contextos de até 1.048.576 tokens.",
+          "checkedAt": "2026-12-30"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Acesso anônimo aos modelos grátis sem cartão; modelos :free custam US$ 0"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Modelos :free não são cobrados; top-up automático é opcional"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Acesso anônimo disponível; conta/API key opcional para uso logado"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade para o Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Disponível para anônimos e contas Kilo"
+        },
+        "data": {
+          "level": "warn",
+          "text": "Auto Free e endpoints NVIDIA podem registrar prompts/saídas; não envie dados sensíveis"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "Busca por sites oficiais (EN)",
+      "addedAt": "2026-12-30",
+      "lastCheckedAt": "2026-12-30"
+    },
+    {
+      "id": "plugsky-free",
+      "name": "Plugsky — API grátis com plugsky-micro e plugsky-lite",
+      "provider": "Plugsky",
+      "category": "ia",
+      "benefit": "Plano Free de US$ 0 sem cartão com dois modelos próprios (plugsky-micro e plugsky-lite), 100 requisições e 50 mil tokens por dia para contas novas, 30 RPM, 1 requisição simultânea e 2 API keys.",
+      "value": "100 req/dia · 50K tokens/dia · 30 RPM",
+      "valueNote": "Contas novas (a partir de 02/11/2026); contas antigas mantêm 500 req/dia e 250K tokens/dia até a migração. Limites diários aplicados em janelas rolantes de 5 horas (~21 req e 10,4K tokens por janela). Entrada/saída por requisição: 32K/2K.",
+      "grade": "B",
+      "score": 64,
+      "gradeReason": "Plano gratuito sem cartão, 30 RPM e 50K tokens/dia com API OpenAI-compatible. Fica em B porque são só dois modelos próprios, 1 requisição simultânea, os limites diários são baixos e aplicados em janelas de 5h, e região/dados não são declarados.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Contas criadas a partir de 02/11/2026: 100 requisições/dia e 50.000 tokens/dia; contas antigas mantêm 500 req/dia e 250.000 tokens/dia até a migração.",
+        "Limites diários aplicados em janelas rolantes de 5 horas (~21 requisições e 10.400 tokens por janela para contas novas); ao esgotar, retorna HTTP 429 com cabeçalhos de cota.",
+        "30 requisições/minuto, 1 requisição simultânea, 2 API keys; máximo de 32K tokens de entrada e 2K de saída por requisição.",
+        "Modelos grátis: apenas plugsky-micro e plugsky-lite (este aceita imagens); o catálogo pago não entra no plano Free.",
+        "Sem cartão; exige conta e verificação de e-mail com código de 6 dígitos. Plano Free é US$ 0 e sem cobrança; planos pagos começam em US$ 8/mês (Hobby).",
+        "Base URL OpenAI-compatible: https://api.plugsky.com/v1. Região/Brasil, telefone e política de dados não informados oficialmente (Não verificado)."
+      ],
+      "officialUrl": "https://plugsky.com/free-api-key",
+      "evidence": [
+        {
+          "url": "https://plugsky.com/free-api-key",
+          "note": "Página oficial (atualizada em 25/12/2026, consultada em 30/12/2026): plano Free US$ 0 sem cartão; 2 API keys; plugsky-micro e plugsky-lite; 100 req/dia e 50K tokens/dia para contas novas; 30 RPM; 1 simultânea; 32K in/2K out; janelas rolantes de 5h (~21 req e 10,4K tokens); verificação de e-mail com código de 6 dígitos; base https://api.plugsky.com/v1.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://plugsky.com/pricing",
+          "note": "Página oficial de preços (fonte canônica citada pela página free): plano Free US$ 0 sem cartão; Hobby pago a partir de US$ 8/mês.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://plugsky.com/models",
+          "note": "Catálogo oficial de modelos: plugsky-micro e plugsky-lite entre os modelos oferecidos.",
+          "checkedAt": "2026-12-30"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão de crédito no plano Free"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Plano Free de US$ 0 sem assinatura; upgrade pago é opcional"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Exige conta e verificação de e-mail com código; telefone não informado"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade para o Brasil não declarada"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Plano Free aberto a contas novas e antigas; contas antigas têm cotas maiores"
+        },
+        "data": {
+          "level": "unverified",
+          "text": "Política de dados não informada nas páginas"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "Busca por sites oficiais (EN)",
+      "addedAt": "2026-12-30",
+      "lastCheckedAt": "2026-12-30"
+    },
+    {
+      "id": "nabh-cloud-free",
+      "name": "nabh.cloud — 50 créditos grátis por mês (GPT OSS 20B)",
+      "provider": "nabh.cloud",
+      "category": "ia",
+      "benefit": "Plano Free sem cartão com 50 créditos nabh (₹1 cada) no cadastro e mais 50 créditos todo dia 1º enquanto estiver no plano Free, para usar apenas o modelo gpt-oss-20b via API OpenAI-compatible.",
+      "value": "50 créditos no cadastro + 50/mês · 500 req/dia · 5 RPM",
+      "valueNote": "1 crédito = ₹1; GPT OSS 20B custa ₹0,01 por 1K tokens de entrada e ₹0,03 por 1K de saída; 50 créditos cobrem cerca de 1.666 requisições de 1K in/500 out. Outros modelos retornam 403 no Free.",
+      "grade": "B",
+      "score": 59,
+      "gradeReason": "Créditos mensais recorrentes sem cartão e API compatível com OpenAI, mas só um modelo (GPT OSS 20B), 5 RPM, créditos pequenos e provedor novo com pagamentos focados na Índia.",
+      "status": "active",
+      "isNew": true,
+      "permanent": true,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "conditions": [
+        "Plano Free: 50 créditos nabh no cadastro + 50 créditos todo dia 1º enquanto a conta estiver no plano Free (1 crédito = ₹1).",
+        "Apenas o modelo gpt-oss-20b (GPT OSS 20B, contexto 128K); outros modelos de linguagem, embeddings, fala e imagem retornam 403 PERMISSION_DENIED.",
+        "Limites do Free: 5 requisições/minuto, 500 requisições/dia e 1 API key.",
+        "Preço do GPT OSS 20B: ₹0,01/1K tokens de entrada e ₹0,03/1K de saída (arredondado para 0,01 crédito por requisição). Sem crédito, retorna 402 INSUFFICIENT_BALANCE; não há cobrança retroativa.",
+        "Sem cartão; cadastro só com e-mail e a página diz ser aberto a qualquer pessoa. Recargas opcionais via UPI, RuPay, cartão doméstico ou net banking (Índia); a primeira recarga de ₹500 ou mais promove ao Developer. Telefone e região não declarados (Não verificado).",
+        "API OpenAI-compatible; o quickstart oficial (https://nabh.cloud/docs/quickstart/) usa gpt-oss-20b. O Campus Ambassador Programme é separado e restrito a faculdades indianas."
+      ],
+      "officialUrl": "https://nabh.cloud/free-llm-api-india",
+      "evidence": [
+        {
+          "url": "https://nabh.cloud/free-llm-api-india",
+          "note": "Página oficial (17/12/2026, consultada em 30/12/2026): 50 créditos no cadastro + 50 todo dia 1º no plano Free; 1 crédito = ₹1; só GPT OSS 20B; 5 RPM, 500 req/dia, 1 API key; preço ₹0,01/1K in e ₹0,03/1K out; sem cartão; 402 sem crédito; 403 para outros modelos.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://nabh.cloud/pricing/",
+          "note": "Página oficial de planos: Free ₹0 com 1 modelo, 5 RPM, 500 req/dia, 1 API key; recargas opcionais em rupias.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://nabh.cloud/models/gpt-oss-20b/",
+          "note": "Página oficial do modelo gpt-oss-20b (GPT OSS 20B), o único disponível no plano Free.",
+          "checkedAt": "2026-12-30"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão de crédito; recarga é opcional"
+        },
+        "renewal": {
+          "level": "none",
+          "text": "Créditos grátis renovam em 50/mês sem cobrança; recarga só se você comprar"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Exige conta com e-mail; telefone não informado"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade para o Brasil não declarada; provedor focado na Índia"
+        },
+        "newUser": {
+          "level": "none",
+          "text": "Plano Free aberto a qualquer pessoa; bônus de 50 créditos no cadastro"
+        },
+        "data": {
+          "level": "unverified",
+          "text": "Política de dados não informada nas páginas"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": false,
+      "billingRisk": "none",
+      "discoveredVia": "Busca por sites oficiais (EN)",
+      "addedAt": "2026-12-30",
+      "lastCheckedAt": "2026-12-30"
+    },
+    {
+      "id": "100milionseek-free",
+      "name": "100milionseek — 100M tokens grátis de DeepSeek V4.1 Flash",
+      "provider": "100milionseek",
+      "category": "ia",
+      "benefit": "Conta grátis com 100 milhões de tokens uma única vez no cadastro para o modelo deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214), 5 requisições/minuto, 5 simultâneas, contexto de 198K e saída de até 64K, sem cartão.",
+      "value": "100M tokens uma vez · 5 RPM · 5 simultâneas · contexto 198K",
+      "valueNote": "Cota única de 100M tokens, sem recarga; 5 req/min e 5 concorrentes; corpo da requisição abaixo de 2 MB. Os docs oficiais se contradizem: dizem que a cota não recarrega, mas o exemplo de erro 429 fala em reset diário à 00:00 UTC.",
+      "grade": "B",
+      "score": 62,
+      "gradeReason": "100M tokens de DeepSeek V4.1 Flash sem cartão, contexto 198K e endpoint OpenAI-compatible, mas a cota é única e não recarrega, exige vincular GitHub ou Telegram, as inscrições abrem em lotes horárias e a documentação se contradiz sobre reset.",
+      "status": "active",
+      "isNew": true,
+      "permanent": false,
+      "expiresAt": null,
+      "validityAfterActivationDays": null,
+      "validityNote": "Validade dos 100M tokens não informada oficialmente; a cota é concedida uma única vez no cadastro.",
+      "conditions": [
+        "Conta grátis recebe 100.000.000 tokens uma única vez no cadastro; não há recarga. A página de preços também diz \"Tokens day: 100M once\".",
+        "Modelo: deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214); contexto de 198K tokens, saída máxima de 64K, streaming e tools; endpoint OpenAI-compatible https://100milionseek.top/v1.",
+        "Limites do plano Free: 5 requisições/minuto, 5 requisições simultâneas e corpo de requisição abaixo de 2 MB.",
+        "Acesso grátis exige vincular uma conta GitHub ou Telegram (erro 403 link_required); VPN/proxy podem causar 403 free_unavailable; inscrições grátis abrem em lotes horárias.",
+        "Conta sinalizada por múltiplas contas grátis é suspensa (403 account_suspended_multi_account).",
+        "Sem cartão para o plano Free; passes pagos opcionais são pré-pagos (US$ 5–20 por 30 dias). Assinatura mensal no cartão só se você iniciar; ela renova automaticamente até cancelar.",
+        "Docs se contradizem: o texto diz que a cota única não recarrega, mas o exemplo de erro fala em reset diário à 00:00 UTC (Não verificado qual prevalece). Região/Brasil e política de dados não declarados oficialmente (Não verificado)."
+      ],
+      "officialUrl": "https://100milionseek.top/docs",
+      "evidence": [
+        {
+          "url": "https://100milionseek.top/docs",
+          "note": "Docs oficiais (30/12/2026): base https://100milionseek.top/v1; modelo deepseek-v4.1-flash-free; 100M tokens uma única vez no cadastro, sem recarga; 5 simultâneas; 198K de contexto; 64K de saída; corpo <2 MB; 403 link_required para vincular GitHub/Telegram; 403 free_unavailable com VPN/proxy; erro 429 de exemplo cita reset diário à 00:00 UTC, contradizendo o texto de cota única.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://100milionseek.top/pricing",
+          "note": "Página oficial de preços (30/12/2026): Free US$ 0 com 5 req/min, 5 simultâneas, 100M tokens uma vez; DeepSeek V4.1 Flash 1214 sem troca de modelo; passes pré-pagos opcionais; assinatura mensal no cartão via Creem só se iniciada e renova até cancelar.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://100milionseek.top",
+          "note": "Página oficial (30/12/2026): \"Sign up. Get 100M free tokens to start. No card.\"",
+          "checkedAt": "2026-12-30"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "none",
+          "text": "Sem cartão no plano Free; passes e assinatura são opcionais"
+        },
+        "renewal": {
+          "level": "warn",
+          "text": "Cota grátis é única e não recarrega; assinatura mensal opcional renova até cancelar"
+        },
+        "identity": {
+          "level": "possible",
+          "text": "Exige conta e vínculo de GitHub ou Telegram; telefone não informado"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade para o Brasil não declarada; VPN/proxy podem bloquear"
+        },
+        "newUser": {
+          "level": "required",
+          "text": "Cota de 100M tokens concedida uma única vez no cadastro"
+        },
+        "data": {
+          "level": "unverified",
+          "text": "Política de dados não informada nas páginas"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": true,
+      "billingRisk": "low",
+      "discoveredVia": "Busca por sites oficiais (EN/ZH)",
+      "addedAt": "2026-12-30",
+      "lastCheckedAt": "2026-12-30"
+    },
+    {
+      "id": "tencent-tokenhub-trial",
+      "name": "Tencent Cloud TokenHub — 1M tokens grátis por modelo de linguagem",
+      "provider": "Tencent Cloud (TokenHub)",
+      "category": "ia",
+      "benefit": "Pacote de boas-vindas único por conta raiz com 1 milhão de tokens grátis para cada modelo de linguagem do TokenHub, válido por 1 ano a partir do resgate; campanha até 31/12/2026.",
+      "value": "1M tokens por modelo de linguagem · validade 1 ano",
+      "valueNote": "Cada conta raiz pode resgatar uma vez por modelo; cota no nível da conta raiz, compartilhada entre os modelos. A página oficial não lista os IDs dos modelos de linguagem elegíveis.",
+      "grade": "B",
+      "score": 56,
+      "gradeReason": "1M tokens por modelo com validade de um ano, mas a campanha termina em 31/12/2026, exige conta Tencent Cloud e congela US$ 10–30 de saldo por modelo resgatado (devolvido ao excluir endpoints); modelos, região e telefone não são detalhados.",
+      "status": "active",
+      "isNew": true,
+      "permanent": false,
+      "expiresAt": "2026-12-31T23:59:59Z",
+      "validityAfterActivationDays": null,
+      "validityNote": "1 ano a partir do resgate (não da ativação); campanha válida até 31/12/2026, fuso horário não declarado (expiresAt assumido como fim do dia UTC).",
+      "conditions": [
+        "Campanha válida até 31/12/2026 (fuso não declarado; expiresAt assumido como fim do dia UTC).",
+        "Todos os modelos de linguagem do TokenHub oferecem 1 milhão de tokens grátis cada, válidos por 1 ano a partir do resgate; a página não lista os IDs dos modelos elegíveis.",
+        "Cada conta raiz pode resgatar o pacote uma vez por modelo; cota no nível da conta raiz, compartilhada entre os modelos, não transferível, não acumulável e não reembolsável.",
+        "A cada resgate de modelo ou ativação de pós-pago, parte do saldo é congelada automaticamente: US$ 30 para modelos de linguagem Hunyuan e US$ 10 para os demais. O valor é devolvido ao excluir todos os endpoints do modelo.",
+        "Depois de esgotar a cota grátis, o serviço para automaticamente se o pós-pago não estiver ativado; com pós-pago ativado, passa a cobrar por token.",
+        "Exige conta Tencent Cloud (console chinês ou internacional); cartão, telefone, real-name e disponibilidade para o Brasil não informados no documento oficial (Não verificado)."
+      ],
+      "officialUrl": "https://www.tencentcloud.com/document/product/1300/80423",
+      "evidence": [
+        {
+          "url": "https://www.tencentcloud.com/document/product/1300/80423",
+          "note": "Documento oficial internacional (atualizado em 02/12/2026, consultado em 30/12/2026): campanha até 31/12/2026; todos os modelos de linguagem com 1M tokens grátis, validade de 1 ano a partir do resgate; uma vez por conta raiz por modelo; congelamento de US$ 30 (Hunyuan) ou US$ 10 (outros modelos de linguagem) por resgate; pós-pago opcional cobra por token após a cota.",
+          "checkedAt": "2026-12-30"
+        },
+        {
+          "url": "https://cloud.tencent.com/document/product/1823/130053?lang=zh",
+          "note": "Documento oficial em chinês: mesmo pacote de teste gratuito de 1M tokens por modelo de linguagem, validade de 1 ano e prazo da campanha em 31/12/2026.",
+          "checkedAt": "2026-12-30"
+        }
+      ],
+      "alerts": {
+        "card": {
+          "level": "unverified",
+          "text": "Sem cartão declarado, mas congela US$ 10–30 de saldo por modelo resgatado"
+        },
+        "renewal": {
+          "level": "risk",
+          "text": "Pós-pago é opcional; se ativado, passa a cobrar por token após a cota grátis"
+        },
+        "identity": {
+          "level": "unverified",
+          "text": "Exige conta Tencent Cloud; telefone/real-name não informados no documento"
+        },
+        "region": {
+          "level": "check",
+          "text": "Disponibilidade para o Brasil não declarada"
+        },
+        "newUser": {
+          "level": "required",
+          "text": "Pacote de boas-vindas único por conta raiz, resgatável uma vez por modelo"
+        },
+        "data": {
+          "level": "unverified",
+          "text": "Retenção/treinamento não informados no documento"
+        }
+      },
+      "brazil": "nao_verificado",
+      "newUserOnly": true,
+      "billingRisk": "medium",
+      "discoveredVia": "LINUX DO + docs oficiais Tencent Cloud",
       "addedAt": "2026-12-30",
       "lastCheckedAt": "2026-12-30"
     }
